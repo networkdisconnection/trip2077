@@ -5,7 +5,10 @@
 # Base: Alpine 3.25.1 since 2026-12-19 (Grype that day: alpine 3.24.4 had 1 critical and 14 high
 # findings, mostly OpenSSL and busybox; 3.25.1 has 3 high, busybox only). PocketBase itself is a
 # static Go binary: from the base it uses the CA certificates (its HTTPS requests: routes, search,
-# Turnstile) and busybox (wget for the healthcheck), not OpenSSL. The image tag in compose.yaml names both versions.
+# Turnstile) and busybox (wget for the healthcheck), not OpenSSL.
+# Alpine's fixes reach its package repository weeks before a new alpine image, so the build brings the
+# base's packages up to date (2026-12-31: busybox r9 -> r13, those 3 findings are gone). The image tag in
+# compose.yaml names both versions and the day of that build.
 FROM alpine:3.25.1 AS fetch
 ARG PB_VERSION=0.43.3
 ARG PB_SHA256_arm64=003b7f6a7046bd6643df71cb9f467e452b64c0a57294ba84f71966e409a7e366
@@ -20,6 +23,7 @@ RUN case "$TARGETARCH" in arm64) SHA="$PB_SHA256_arm64" ;; amd64) SHA="$PB_SHA25
  && chmod 0755 /out/pocketbase && chmod 0644 /out/LICENSE.md
 
 FROM alpine:3.25.1
+RUN apk upgrade --no-cache
 COPY --from=fetch /out/ /pb/
 # pb_data (read-write), pb_hooks, pb_migrations and seed (read-only) are mounted by compose.yaml.
 # uid 1000 owns pb_data on the host.

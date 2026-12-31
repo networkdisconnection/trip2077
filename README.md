@@ -138,7 +138,7 @@ docker run --rm -u "$(id -u):$(id -g)" -v "$PWD":/work -w /work node:26.15.1-alp
 nginx、PocketBase 和基底映像的版本都釘住，不會自己換。
 
 - nginx：改 `compose.yaml` 的 tag 和 digest，`docker compose pull web && docker compose up -d web`。
-- PocketBase：改 `pocketbase/Dockerfile` 的 `PB_VERSION` 和兩個 `PB_SHA256_…`（官方 checksums.txt 裡有）、`compose.yaml` 的映像名稱，先 `trip-backup`，再 `docker compose build pocketbase && docker compose up -d pocketbase`。
+- PocketBase：改 `pocketbase/Dockerfile` 的 `PB_VERSION` 和兩個 `PB_SHA256_…`（官方 checksums.txt 裡有）、`compose.yaml` 的映像名稱，先 `trip-backup`，再 `docker compose build pocketbase && docker compose up -d pocketbase`。Alpine 的安全修正也是重新建置就會換上：改映像名稱最後的日期，`docker compose build --no-cache pocketbase`，再 `up -d`。
 - 升級前先在別的資料夾跑 `tools/ci/run.sh stack`。
 
 ### 退回
@@ -214,7 +214,7 @@ Every push runs `tools/ci/run.sh`, and it runs the same way on your machine: `ch
 
 ### Upgrading, going back
 
-Versions are pinned and never change by themselves: tag and digest of nginx in `compose.yaml`; `PB_VERSION` with both checksums in `pocketbase/Dockerfile` and the image name in `compose.yaml`. Run `trip-backup` first, and `tools/ci/run.sh stack` in another folder. To be able to go back, save the old image with `docker save` before; when PocketBase changed its database, the backup has to go back with it.
+Versions are pinned and never change by themselves: tag and digest of nginx in `compose.yaml`; `PB_VERSION` with both checksums in `pocketbase/Dockerfile` and the image name in `compose.yaml`. Alpine's security fixes come with a new build as well: change the day at the end of that image name, then `docker compose build --no-cache pocketbase` and `up -d`. Run `trip-backup` first, and `tools/ci/run.sh stack` in another folder. To be able to go back, save the old image with `docker save` before; when PocketBase changed its database, the backup has to go back with it.
 
 ### Licence
 

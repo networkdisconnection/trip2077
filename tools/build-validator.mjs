@@ -80,6 +80,8 @@ async function bundle(kind) {
     charset: 'utf8',
     legalComments: 'none',
     absWorkingDir: root,
+    // the same names when node_modules is a link (tools/public/export.mjs), not "../node_modules/…"
+    preserveSymlinks: true,
     nodePaths: [path.join(root, 'node_modules')],
     logLevel: 'error',
   });

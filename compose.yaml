@@ -52,7 +52,7 @@ services:
     # PocketBase has no official image: pocketbase/Dockerfile (official linux_arm64 build,
     # pinned version, checksum verified). No published port: only nginx can reach it.
     build: ./pocketbase
-    image: trip2077-pocketbase:0.43.3-alpine3.25.1   # PocketBase version - base image (2026-12-19)
+    image: trip2077-pocketbase:0.43.3-alpine3.25.1-20261231   # PocketBase version - base image - day it was built
     container_name: trip2077-pb
     restart: unless-stopped
     user: "1000:1000"   # pb_data has to belong to this user (README 啟動)
