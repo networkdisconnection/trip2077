@@ -1,0 +1,301 @@
+{
+  "meta": {
+    "title": "BANGKOK",
+    "kicker": "SOLO TRIP // 示範行程",
+    "occasion": "示範行程",
+    "sub": "曼谷・芭達雅 五天四夜的示範行程",
+    "start": "2030-03-04",
+    "end": "2030-03-08",
+    "days": 5,
+    "nights": 4,
+    "route": "TPE ⇄ BKK",
+    "depart": "2030-03-04T09:30:00+08:00",
+    "returnDepart": "2030-03-08T18:20:00+07:00",
+    "returnArrive": "2030-03-08T23:00:00+08:00",
+    "budget": { "twd": 40000, "rate": 0.97, "localThb": 6200, "localTwd": 6014, "prepaidTwd": 21500, "prepaidNote": "機票・住宿（示範金額）", "totalTwd": 27514, "leftTwd": 12486, "note": "每日預算以泰銖計；當地小計 × 0.97 換算台幣" },
+    "sources": ["示範資料：行程、航班、住宿都是虛構的"]
+  },
+
+  "categories": [
+    { "id": "eat", "zh": "吃", "en": "EAT", "color": "#FCEE0A" },
+    { "id": "cafe", "zh": "咖啡", "en": "CAFE", "color": "#FF9F1C" },
+    { "id": "spa", "zh": "按摩", "en": "SPA", "color": "#B06CFF" },
+    { "id": "shop", "zh": "逛街", "en": "SHOP", "color": "#00F0FF" },
+    { "id": "sight", "zh": "景點", "en": "SIGHT", "color": "#FF3B5C" },
+    { "id": "night", "zh": "夜生活", "en": "NIGHT", "color": "#FF5FD2" },
+    { "id": "stay", "zh": "住宿", "en": "STAY", "color": "#E8E8E8" },
+    { "id": "transit", "zh": "交通", "en": "TRANSIT", "color": "#8A93A6" }
+  ],
+
+  "flights": [
+    {
+      "dir": "out",
+      "label": "OUTBOUND",
+      "zh": "去程",
+      "code": "ZZ0101",
+      "airline": "範例航空 Example Airways",
+      "date": "2030.03.04",
+      "dow": "MON",
+      "from": { "code": "TPE", "city": "台北", "term": "T1", "time": "09:30", "place": "桃園國際機場・第一航廈 T1" },
+      "to": { "code": "BKK", "city": "曼谷", "time": "12:25", "place": "蘇凡納布機場" },
+      "dur": "3 小時 55 分",
+      "details": [["艙等", "經濟艙"], ["行李", "託運 23 kg・手提 7 kg"]]
+    },
+    {
+      "dir": "ret",
+      "label": "RETURN",
+      "zh": "回程",
+      "code": "ZZ0102",
+      "airline": "範例航空 Example Airways",
+      "date": "2030.03.08",
+      "dow": "FRI",
+      "from": { "code": "BKK", "city": "曼谷", "time": "18:20", "place": "蘇凡納布機場" },
+      "to": { "code": "TPE", "city": "台北", "term": "T1", "time": "23:00", "place": "桃園國際機場・第一航廈 T1" },
+      "dur": "3 小時 40 分",
+      "details": [["艙等", "經濟艙"], ["行李", "託運 23 kg・手提 7 kg"]]
+    }
+  ],
+
+  "cities": {
+    "TPE": { "en": "TAIPEI", "zh": "台北", "hud": "TAIPEI → BANGKOK" },
+    "BKK": { "en": "BANGKOK", "zh": "曼谷" },
+    "PTY": { "en": "PATTAYA", "zh": "芭達雅" }
+  },
+
+  "map": {
+    "center": [100.545, 13.745],
+    "zoom": 11.2,
+    "sectors": [
+      { "name": "CENTRAL THAILAND", "belowZoom": 9 },
+      { "name": "PATTAYA", "maxLat": 13.2 },
+      { "name": "SUVARNABHUMI", "minLng": 100.68 },
+      { "name": "BANGKOK" }
+    ],
+    "rail": { "station": 2, "transfer": 5 }
+  },
+
+  "stays": ["demoria", "samplia"],
+
+  "stayInfo": {
+    "demoria": { "city": "BKK", "dates": "2030/03/04–03/07", "nights": 3, "checkin": "15:00 以後", "checkout": "12:00 以前", "room": "示範雙人房", "breakfast": "不含早餐", "facilities": ["健身房", "洗衣間"], "notes": ["這家飯店是虛構的：登入的人才看得到住宿的名稱、地址和電話"] },
+    "samplia": { "city": "PTY", "dates": "2030/03/07–03/08", "nights": 1, "checkin": "14:00 以後", "checkout": "11:00 以前", "room": "示範海景套房", "breakfast": "含早餐", "facilities": ["泳池"], "notes": ["自助入住：門鎖密碼入住當天由房東提供"] }
+  },
+
+  "places": {
+    "tpe": { "name": "Taoyuan Airport T1", "zh": "桃園國際機場 第一航廈", "cat": "transit", "area": "Taoyuan", "ll": [121.23741, 25.08138], "offmap": true, "img": ["tpe-cc"], "q": "Taoyuan International Airport Terminal 1", "tips": ["範例航空櫃檯 07:00 開放・08:40 關閉"] },
+    "bkk": { "name": "Suvarnabhumi Airport", "zh": "蘇凡納布機場 BKK", "cat": "transit", "area": "Samut Prakan", "ll": [100.7501, 13.6915], "addr": "999 Moo 1, Nong Prue, Bang Phli, Samut Prakan 10540", "access": ["ARL 機場快線在 B 層"], "img": ["bkk-cc"], "q": "Suvarnabhumi Airport" },
+    "demoria": { "name": "Demoria Garden Hotel", "zh": "示範花園飯店", "cat": "stay", "area": "Lumphini", "ll": [100.5385, 13.7262], "approx": true, "addr": "1 Demoria Road, Bangkok 10330", "phone": "+66 2 555 0100", "access": ["MRT Si Lom 站步行約 10 分鐘"], "q": "Demoria Garden Hotel Bangkok" },
+    "samplia": { "name": "Samplia Beach Residence", "zh": "示範海灘公寓", "cat": "stay", "area": "Pattaya Beach", "ll": [100.8842, 12.9395], "approx": true, "addr": "2 Samplia Lane, Pattaya 20150", "access": ["從芭達雅海灘步行約 5 分鐘"], "q": "Samplia Beach Residence Pattaya" },
+    "lumphini": { "name": "Lumphini Park", "zh": "倫披尼公園", "cat": "sight", "area": "Lumphini", "ll": [100.5418, 13.7314], "addr": "Rama IV Rd, Lumphini, Pathum Wan, Bangkok 10330", "cost": "免門票", "access": ["MRT Si Lom 1 號出口"], "tips": ["清晨和傍晚比較涼"], "q": "Lumphini Park Bangkok" },
+    "palace": { "name": "Grand Palace", "zh": "大皇宮", "cat": "sight", "area": "Rattanakosin 老城區", "ll": [100.49186, 13.74935], "addr": "Phra Borom Maha Ratchawang, Phra Nakhon, Bangkok 10200", "cost": "門票 500 ฿", "access": ["MRT Sanam Chai 1 號出口 → 步行約 20 分鐘"], "tips": ["有袖上衣＋長褲，不可穿拖鞋"], "img": ["palace-cc"], "q": "Grand Palace Bangkok" },
+    "pho": { "name": "Wat Pho", "zh": "臥佛寺", "cat": "sight", "area": "Rattanakosin 老城區", "ll": [100.49327, 13.74653], "addr": "2 Sanam Chai Rd, Phra Borom Maha Ratchawang, Phra Nakhon, Bangkok 10200", "cost": "門票 300 ฿", "access": ["MRT Sanam Chai 1 號出口 → 步行約 5 分鐘"], "img": ["pho-cc"], "q": "Wat Pho Bangkok" },
+    "arun": { "name": "Wat Arun", "zh": "鄭王廟", "cat": "sight", "area": "Thonburi 河西岸", "ll": [100.48898, 13.7437], "addr": "158 Thanon Wang Doem, Wat Arun, Bangkok Yai, Bangkok 10600", "cost": "門票 200 ฿", "access": ["Tha Tien 碼頭搭渡輪過河"], "img": ["arun-cc"], "q": "Wat Arun Bangkok" },
+    "siam": { "name": "Siam Paragon", "zh": "暹羅百麗宮", "cat": "shop", "area": "Siam", "ll": [100.53476, 13.74612], "addr": "991 Rama I Rd, Pathum Wan, Bangkok 10330", "access": ["BTS Siam 站直通"], "q": "Siam Paragon Bangkok" },
+    "siamfood": { "name": "Food hall", "zh": "美食街", "cat": "eat", "area": "Siam", "within": "siam", "cost": "約 150–300 ฿", "q": "Siam Paragon Food Hall" },
+    "mahanakhon": { "name": "King Power Mahanakhon", "zh": "王權大廈 SkyWalk", "cat": "sight", "area": "Silom", "ll": [100.52823, 13.72351], "addr": "114 Narathiwas Rd, Silom, Bang Rak, Bangkok 10500", "access": ["BTS Chong Nonsi 3 號出口"], "tips": ["日落前後最多人，票先在網路上買"], "img": ["mahanakhon-cc"], "q": "King Power Mahanakhon SkyWalk" },
+    "truth": { "name": "Sanctuary of Truth", "zh": "真理寺", "cat": "sight", "area": "Naklua", "ll": [100.88915, 12.97278], "addr": "206/2 Moo 5, Soi Na Kluea 12, Bang Lamung, Chon Buri 20150", "cost": "門票 500 ฿", "tips": ["須遮肩過膝"], "img": ["truth-cc"], "q": "Sanctuary of Truth Pattaya" },
+    "beach": { "name": "Pattaya Beach", "zh": "芭達雅海灘", "cat": "sight", "area": "Pattaya Beach", "ll": [100.8825, 12.936], "approx": true, "cost": "免費", "q": "Pattaya Beach" },
+    "pierfood": { "name": "Seafood dinner", "zh": "海鮮晚餐（備選，還沒決定哪一家）", "cat": "eat", "area": "Pattaya", "refDays": [4], "q": "seafood restaurant Pattaya Beach" }
+  },
+
+  "days": [
+    {
+      "n": 1,
+      "date": "2030-03-04",
+      "dow": "MON",
+      "tab": "TPE→BKK",
+      "title": "桃園機場 T1 → 曼谷",
+      "route": "桃園 → 曼谷",
+      "city": "BKK",
+      "base": "demoria",
+      "out": "07:30",
+      "outL": "到機場",
+      "back": "21:00",
+      "backL": "回飯店",
+      "wx": { "hi": 34, "lo": 27, "sunset": "18:27" },
+      "budget": { "total": 330, "rows": [["交通", "ARL＋BTS 進市區", 80], ["餐飲", "美食街晚餐", 250]] },
+      "items": [
+        { "t": "07:30", "k": "stop", "p": "tpe", "h": "桃園機場 T1 報到", "d": "範例航空櫃檯託運行李・最晚 08:40" },
+        { "t": "09:30", "k": "move", "tz": "+08:00", "m": "FLIGHT", "h": "ZZ0101 起飛", "d": "TPE T1 → BKK・直飛", "dur": "3 小時 55 分" },
+        { "t": "12:25", "k": "stop", "p": "bkk", "h": "抵達蘇凡納布機場", "d": "入境、領行李" },
+        { "k": "alert", "h": "入境流程", "list": ["出示護照和入境卡 QR Code", "領行李：核對行李號碼牌", "海關：沒有要申報的走綠色通道"] },
+        { "t": "14:00", "k": "move", "m": "ARL", "fromSt": "a1", "toSt": "a8", "h": "機場快線進市區", "d": "Suvarnabhumi → Phaya Thai", "cost": "約 45 ฿" },
+        { "t": "15:30", "k": "stop", "p": "demoria", "h": "入住 Demoria Garden Hotel", "d": "check-in 出示護照" },
+        { "t": "18:00", "k": "move", "m": "BTS", "fromSt": "s2", "toSt": "cen", "h": "Sala Daeng → Siam" },
+        { "t": "18:30", "k": "stop", "p": "siamfood", "h": "美食街晚餐", "stay": "1H", "cost": "約 250 ฿" },
+        { "t": "21:00", "k": "move", "m": "GRAB", "h": "回飯店", "to": "demoria" }
+      ]
+    },
+    {
+      "n": 2,
+      "date": "2030-03-05",
+      "dow": "TUE",
+      "tab": "大皇宮",
+      "title": "老城區三大寺廟",
+      "route": "老城區",
+      "city": "BKK",
+      "base": "demoria",
+      "out": "08:30",
+      "outL": "出門",
+      "back": "19:00",
+      "backL": "回飯店",
+      "wx": { "hi": 34, "lo": 27, "sunset": "18:27" },
+      "budget": { "total": 1570, "rows": [["門票", "大皇宮", 500], ["門票", "臥佛寺", 300], ["門票", "鄭王廟", 200], ["交通", "MRT 來回", 60], ["交通", "渡輪來回", 10], ["餐飲", "午餐和晚餐", 500]] },
+      "items": [
+        { "t": "08:30", "k": "move", "m": "MRT", "fromSt": "bl26", "toSt": "bl31", "from": "demoria", "h": "Si Lom → Sanam Chai", "d": "1 號出口，再步行約 20 分" },
+        { "t": "09:30", "k": "stop", "p": "palace", "h": "大皇宮", "d": "穿著須注意：有袖上衣＋長褲，不可穿拖鞋", "stay": "2.5H", "cost": "門票 500 ฿" },
+        { "k": "move", "m": "WALK", "h": "走到臥佛寺" },
+        { "t": "12:30", "k": "stop", "p": "pho", "h": "臥佛寺", "stay": "1.5H", "cost": "門票 300 ฿" },
+        { "k": "move", "m": "BOAT", "h": "Tha Tien 渡輪", "d": "過河到鄭王廟", "cost": "5 ฿" },
+        { "t": "15:00", "k": "stop", "p": "arun", "h": "鄭王廟", "stay": "2H", "cost": "門票 200 ฿" },
+        { "t": "18:00", "k": "move", "m": "TAXI", "h": "計程車回飯店", "to": "demoria", "cost": "約 200 ฿" }
+      ]
+    },
+    {
+      "n": 3,
+      "date": "2030-03-06",
+      "dow": "WED",
+      "tab": "Silom",
+      "title": "倫披尼公園・SkyWalk",
+      "route": "Lumphini → Silom",
+      "city": "BKK",
+      "base": "demoria",
+      "out": "07:00",
+      "outL": "出門",
+      "back": "21:30",
+      "backL": "回飯店",
+      "wx": { "hi": 34, "lo": 27, "sunset": "18:27" },
+      "budget": { "total": 1840, "rows": [["門票", "SkyWalk", 1080], ["餐飲", "三餐", 700], ["交通", "BTS", 60]] },
+      "items": [
+        { "t": "07:00", "k": "stop", "p": "lumphini", "h": "倫披尼公園晨間散步", "stay": "1.5H", "cost": "免門票" },
+        { "t": "10:00", "k": "note", "h": "回飯店休息", "d": "中午最熱，下午再出門" },
+        { "t": "15:00", "k": "stop", "p": "siam", "h": "逛 Siam Paragon", "stay": "1.5H" },
+        { "t": "16:45", "k": "move", "m": "BTS", "fromSt": "cen", "toSt": "s3", "h": "Siam → Chong Nonsi" },
+        { "t": "17:15", "k": "stop", "p": "mahanakhon", "h": "SkyWalk 看日落", "d": "先在網路上買票", "stay": "2H", "cost": "約 1,080 ฿" },
+        { "t": "21:00", "k": "move", "m": "GRAB", "h": "回飯店", "to": "demoria" }
+      ]
+    },
+    {
+      "n": 4,
+      "date": "2030-03-07",
+      "dow": "THU",
+      "tab": "芭達雅",
+      "title": "曼谷 → 芭達雅",
+      "route": "曼谷 → 芭達雅",
+      "city": "PTY",
+      "base": "samplia",
+      "out": "09:00",
+      "outL": "退房出發",
+      "back": "20:00",
+      "backL": "回公寓",
+      "wx": { "hi": 32, "lo": 27, "sunset": "18:26" },
+      "budget": { "total": 2300, "rows": [["交通", "包車到芭達雅", 1200], ["門票", "真理寺", 500], ["餐飲", "海鮮晚餐", 600]] },
+      "items": [
+        { "t": "09:00", "k": "move", "m": "TAXI", "from": "demoria", "to": "samplia", "h": "包車到芭達雅", "dur": "約 2 小時", "cost": "約 1,200 ฿" },
+        { "t": "14:00", "k": "stop", "p": "samplia", "h": "入住 Samplia Beach Residence", "d": "自助入住：門鎖密碼入住當天由房東提供" },
+        { "t": "15:00", "k": "move", "m": "GRAB", "from": "samplia", "h": "叫車到真理寺", "cost": "約 150 ฿" },
+        { "t": "15:30", "k": "stop", "p": "truth", "h": "真理寺", "d": "須遮肩過膝", "stay": "2H", "cost": "門票 500 ฿" },
+        { "k": "move", "m": "SONGTHAEW", "h": "雙條車到海灘", "cost": "20 ฿" },
+        { "t": "18:15", "k": "stop", "p": "beach", "h": "芭達雅海灘看日落" }
+      ]
+    },
+    {
+      "n": 5,
+      "date": "2030-03-08",
+      "dow": "FRI",
+      "tab": "BKK→TPE",
+      "title": "芭達雅 → 桃園機場",
+      "route": "芭達雅 → 台北",
+      "city": "PTY",
+      "out": "12:00",
+      "outL": "退房出發",
+      "back": "23:00",
+      "backL": "抵達桃園",
+      "wx": { "hi": 32, "lo": 27, "sunset": "18:26" },
+      "budget": { "total": 160, "rows": [["交通", "機場巴士", 160]] },
+      "items": [
+        { "k": "alert", "h": "退房前三件事", "list": ["房卡歸還", "東西無遺漏", "護照帶在身上"] },
+        { "t": "12:00", "k": "move", "m": "BUS", "from": "samplia", "h": "機場巴士 → 蘇凡納布機場", "cost": "約 160 ฿" },
+        { "t": "15:00", "k": "stop", "p": "bkk", "h": "機場報到", "d": "範例航空櫃檯 15:20 開放" },
+        { "t": "18:20", "k": "move", "m": "FLIGHT", "h": "ZZ0102 起飛", "d": "BKK → TPE T1・直飛", "dur": "3 小時 40 分" },
+        { "t": "23:00", "tz": "+08:00", "k": "note", "p": "tpe", "h": "抵達桃園機場 T1" }
+      ]
+    }
+  ],
+
+  "weather": {
+    "BKK": { "label": "曼谷 Bangkok", "range": "03/04–03/06", "avg": "27–34℃", "sunrise": "06:32", "sunset": "18:27", "summary": "熱季開始・偏熱，午後可能有雷陣雨", "wear": ["短袖透氣衣物、帽子、防曬", "商場冷氣很強，帶一件薄外套"] },
+    "PTY": { "label": "芭達雅 Pattaya", "range": "03/07–03/08", "avg": "27–32℃", "sunrise": "06:29", "sunset": "18:26", "summary": "海風大、日曬強", "wear": ["短褲、泳衣、拖鞋", "真理寺須遮肩過膝"] },
+    "note": "示範數字；出發前一週對照泰國氣象局實際預報"
+  },
+
+  "intel": {
+    "airport": {
+      "title": "蘇凡納布機場 → Demoria Garden Hotel",
+      "time": "車程約 40–60 分",
+      "options": [
+        { "m": "ARL 機場快線", "where": "機場 B 層", "cost": "約 45 ฿", "note": "到 Phaya Thai 轉 BTS" },
+        { "m": "Grab", "where": "1F 4 號門", "cost": "約 400 ฿", "note": "" }
+      ]
+    },
+    "systems": [
+      { "id": "BTS", "name": "BTS 空鐵", "color": "#8DFF3A", "rows": [["單程", "17–65 ฿"], ["營運", "05:15–24:00"]], "pay": "售票機買單程票，或辦儲值卡" },
+      { "id": "MRT", "name": "MRT 地鐵", "color": "#3B82FF", "rows": [["單程", "17–44 ฿"], ["營運", "06:00–24:00"]], "pay": "可以直接刷信用卡感應進出站，同一張卡" },
+      { "id": "ARL", "name": "ARL 機場快線", "color": "#FF2D55", "rows": [["路線", "Phaya Thai ⇄ Suvarnabhumi"]], "pay": "售票機買代幣" }
+    ],
+    "tips": ["BTS 和 MRT 是分開的系統，轉乘要出站再進站", "站內與車廂內禁止飲食", "Demoria 有免費接駁車到 MRT Si Lom"]
+  },
+
+  "baggage": { "carry": "手提 1 件・7 kg，另可帶個人物品 1 件", "checked": "託運 1 件・23 kg", "rules": ["行動電源、鋰電池禁託運，須隨身", "電子菸、加熱菸禁止攜帶入境", "液體每瓶 ≤ 100ml，總量 ≤ 1 公升"] },
+
+  "todo": [
+    {
+      "id": "recheck",
+      "title": "出發前再確認",
+      "en": "RECHECK",
+      "src": "示範清單",
+      "open": true,
+      "groups": [
+        {
+          "h": null,
+          "items": [
+            { "id": "rc-weather", "t": "出發前一週看一次泰國氣象局的預報", "links": [["泰國氣象局", "https://www.tmd.go.th/en/"]] },
+            { "id": "rc-samplia", "t": "Samplia 是自助入住，入住前先跟房東拿門鎖密碼" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prep",
+      "title": "行前準備",
+      "en": "PREP",
+      "src": "示範清單",
+      "open": false,
+      "groups": [
+        {
+          "h": "線上手續",
+          "items": [
+            { "id": "pp-tdac", "t": "填寫入境卡 TDAC", "n": "抵達前 3 天內才能填；航班填 ZZ0101", "links": [["TDAC 官網", "https://tdac.immigration.go.th"]] },
+            { "id": "pp-checkin", "t": "線上報到" }
+          ]
+        },
+        {
+          "h": "證件・財務",
+          "tag": "隨身",
+          "items": [{ "id": "pp-passport", "t": "護照效期 6 個月以上" }, { "id": "pp-cash", "t": "兌換泰銖現金" }]
+        }
+      ]
+    }
+  ],
+
+  "emergency": [
+    { "n": "191", "l": "報警" },
+    { "n": "1669", "l": "救護車", "s": "消防 199" },
+    { "n": "1155", "l": "觀光警察" },
+    { "n": "+66 81-666-4006", "l": "駐泰國台北經濟文化辦事處", "s": "急難救助專線" }
+  ],
+
+  "i18n": {
+    "th": { "範例航空 Example Airways": "เอ็กแซมเปิลแอร์เวย์ส (Example Airways)", "桃園國際機場・第一航廈 T1": "ท่าอากาศยานนานาชาติเถาหยวน · อาคาร 1 T1", "蘇凡納布機場": "ท่าอากาศยานสุวรรณภูมิ", "3 小時 55 分": "3 ชั่วโมง 55 นาที", "艙等": "ชั้นโดยสาร", "經濟艙": "ชั้นประหยัด", "行李": "สัมภาระ", "託運 23 kg・手提 7 kg": "โหลด 23 กก. · ถือขึ้นเครื่อง 7 กก.", "3 小時 40 分": "3 ชั่วโมง 40 นาที", "15:00 以後": "หลัง 15:00", "12:00 以前": "ก่อน 12:00", "示範雙人房": "ห้องคู่ตัวอย่าง", "不含早餐": "ไม่รวมอาหารเช้า", "健身房": "ฟิตเนส", "洗衣間": "ห้องซักผ้า", "這家飯店是虛構的：登入的人才看得到住宿的名稱、地址和電話": "โรงแรมนี้เป็นเรื่องสมมติ: ชื่อ ที่อยู่ และเบอร์โทรของที่พักเห็นได้เฉพาะผู้ที่เข้าสู่ระบบ", "14:00 以後": "หลัง 14:00", "11:00 以前": "ก่อน 11:00", "示範海景套房": "ห้องสวีทวิวทะเลตัวอย่าง", "含早餐": "รวมอาหารเช้า", "泳池": "สระว่ายน้ำ", "自助入住：門鎖密碼入住當天由房東提供": "เช็กอินเอง: เจ้าของให้รหัสประตูในวันเข้าพัก", "範例航空櫃檯 07:00 開放・08:40 關閉": "เคาน์เตอร์เอ็กแซมเปิลแอร์เวย์ส เปิด 07:00 · ปิด 08:40", "示範花園飯店": "โรงแรมสวนตัวอย่าง", "MRT Si Lom 站步行約 10 分鐘": "เดินจาก MRT สีลม ประมาณ 10 นาที", "示範海灘公寓": "คอนโดริมหาดตัวอย่าง", "從芭達雅海灘步行約 5 分鐘": "เดินจากหาดพัทยาประมาณ 5 นาที", "範例航空櫃檯託運行李・最晚 08:40": "โหลดกระเป๋าที่เคาน์เตอร์เอ็กแซมเปิลแอร์เวย์ส · ไม่เกิน 08:40", "ZZ0101 起飛": "ZZ0101 ออกเดินทาง", "入住 Demoria Garden Hotel": "เข้าพัก Demoria Garden Hotel", "check-in 出示護照": "เช็กอินด้วยหนังสือเดินทาง", "入住 Samplia Beach Residence": "เข้าพัก Samplia Beach Residence", "範例航空櫃檯 15:20 開放": "เคาน์เตอร์เอ็กแซมเปิลแอร์เวย์ส เปิด 15:20", "ZZ0102 起飛": "ZZ0102 ออกเดินทาง", "蘇凡納布機場 → Demoria Garden Hotel": "สุวรรณภูมิ → Demoria Garden Hotel", "Demoria 有免費接駁車到 MRT Si Lom": "Demoria มีรถรับส่งฟรีไป MRT สีลม", "Samplia 是自助入住，入住前先跟房東拿門鎖密碼": "Samplia เช็กอินเอง ขอรหัสประตูจากเจ้าของก่อนเข้าพัก", "抵達前 3 天內才能填；航班填 ZZ0101": "กรอกได้ภายใน 3 วันก่อนถึง; เที่ยวบินกรอก ZZ0101" }
+  }
+}

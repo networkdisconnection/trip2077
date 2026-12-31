@@ -1,0 +1,7 @@
+node_modules
+# PocketBase's database, uploaded photos and backups
+pb_data/
+# POS_TOKEN, TURNSTILE_SECRET
+.env
+# images kept for rolling back (README 退回)
+rollback/

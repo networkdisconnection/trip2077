@@ -1,0 +1,519 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trip2077.invalid/schema/trip.schema.json",
+  "title": "trip2077 itinerary data (the PocketBase trip record; seed/trip.json is an export)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["meta", "categories", "flights", "cities", "map", "stays", "stayInfo", "places", "days", "weather", "intel", "baggage", "todo", "emergency"],
+  "properties": {
+    "meta": { "$ref": "#/$defs/meta" },
+    "categories": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/category" } },
+    "flights": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "$ref": "#/$defs/flight" } },
+    "cities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["TPE", "BKK", "PTY"],
+      "properties": { "TPE": { "$ref": "#/$defs/cityInfo" }, "BKK": { "$ref": "#/$defs/cityInfo" }, "PTY": { "$ref": "#/$defs/cityInfo" } }
+    },
+    "map": { "$ref": "#/$defs/mapConfig" },
+    "stays": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/id" } },
+    "stayInfo": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/id" },
+      "additionalProperties": { "$ref": "#/$defs/stayInfo" }
+    },
+    "places": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "$ref": "#/$defs/id" },
+      "additionalProperties": { "$ref": "#/$defs/place" }
+    },
+    "days": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/day" } },
+    "weather": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["note"],
+      "properties": { "note": { "type": "string" } },
+      "patternProperties": { "^(TPE|BKK|PTY)$": { "$ref": "#/$defs/weatherCity" } }
+    },
+    "intel": { "$ref": "#/$defs/intel" },
+    "baggage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["carry", "checked", "rules"],
+      "properties": {
+        "carry": { "$ref": "#/$defs/text" },
+        "checked": { "$ref": "#/$defs/text" },
+        "rules": { "$ref": "#/$defs/textList" }
+      }
+    },
+    "todo": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/todoSection" } },
+    "emergency": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/emergency" } },
+    "i18n": {
+      "description": "Thai for the strings only the full trip has (hotels, flights): Chinese text → Thai. Editors only: pb_hooks/lib/public.js drops it from the public copy; the public copy's Thai is site/data/i18n-th.json (README 語言).",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": { "th": { "type": "object", "additionalProperties": { "type": "string", "minLength": 1 } } }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9]*$" },
+    "text": { "type": "string", "minLength": 1 },
+    "textList": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+    "hhmm": { "type": "string", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$" },
+    "hhmmDay": { "type": "string", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]([+-]1)?$" },
+    "offset": { "type": "string", "pattern": "^[+-](0[0-9]|1[0-4]):[0-5][0-9]$" },
+    "dateTimeOffset": { "type": "string", "format": "date-time", "pattern": "[+-][0-9]{2}:[0-9]{2}$" },
+    "dow": { "enum": ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"] },
+    "city": { "enum": ["TPE", "BKK", "PTY"] },
+    "hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+    "catId": { "enum": ["eat", "cafe", "spa", "shop", "sight", "night", "stay", "transit"] },
+    "mode": { "enum": ["BTS", "MRT", "ARL", "FLIGHT", "GRAB", "TAXI", "MOTO", "TUKTUK", "SONGTHAEW", "BUS", "BOAT", "WALK"] },
+    "stationId": { "type": "string", "pattern": "^(?:cen|[nesw][0-9]{1,2}|bl[0-9]{2}|a[0-9])$", "description": "A station code in lower case (site/js/stations.js, built by tools/build-rail.mjs): BTS E4 Asok is e4, MRT BL23 is bl23, ARL A8 is a8, Siam is cen." },
+    "httpsUrl": { "type": "string", "format": "uri", "pattern": "^https://" },
+    "phone": { "type": "string", "pattern": "^\\+?[0-9][0-9 -]{2,}$" },
+    "lngLat": {
+      "type": "array",
+      "prefixItems": [
+        { "type": "number", "minimum": -180, "maximum": 180 },
+        { "type": "number", "minimum": -90, "maximum": 90 }
+      ],
+      "items": false,
+      "minItems": 2
+    },
+    "kv": {
+      "type": "array",
+      "prefixItems": [{ "$ref": "#/$defs/text" }, { "$ref": "#/$defs/text" }],
+      "items": false,
+      "minItems": 2
+    },
+
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "kicker", "occasion", "sub", "start", "end", "days", "nights", "route", "depart", "returnDepart", "returnArrive", "budget", "sources"],
+      "properties": {
+        "title": { "$ref": "#/$defs/text" },
+        "kicker": { "$ref": "#/$defs/text" },
+        "occasion": { "$ref": "#/$defs/text" },
+        "sub": { "$ref": "#/$defs/text" },
+        "start": { "type": "string", "format": "date" },
+        "end": { "type": "string", "format": "date" },
+        "days": { "type": "integer", "minimum": 1 },
+        "nights": { "type": "integer", "minimum": 0 },
+        "route": { "$ref": "#/$defs/text" },
+        "depart": { "$ref": "#/$defs/dateTimeOffset" },
+        "returnDepart": { "$ref": "#/$defs/dateTimeOffset" },
+        "returnArrive": { "$ref": "#/$defs/dateTimeOffset" },
+        "budget": {
+          "description": "Handbook budget summary. The page shows twd, totalTwd and leftTwd; tools/validate-data.mjs checks the arithmetic with the rest (localThb × rate = localTwd, prepaidTwd + localTwd = totalTwd, …). prepaidNote and note are the handbook's explanations, kept as reference.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["twd", "rate", "localThb", "localTwd", "prepaidTwd", "prepaidNote", "totalTwd", "leftTwd", "note"],
+          "properties": {
+            "twd": { "type": "integer", "minimum": 0 },
+            "rate": { "type": "number", "exclusiveMinimum": 0 },
+            "localThb": { "type": "integer", "minimum": 0 },
+            "localTwd": { "type": "integer", "minimum": 0 },
+            "prepaidTwd": { "type": "integer", "minimum": 0 },
+            "prepaidNote": { "type": "string" },
+            "totalTwd": { "type": "integer", "minimum": 0 },
+            "leftTwd": { "type": "integer" },
+            "note": { "type": "string" }
+          }
+        },
+        "sources": { "$ref": "#/$defs/textList" }
+      }
+    },
+
+    "category": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "zh", "en", "color"],
+      "properties": {
+        "id": { "$ref": "#/$defs/catId" },
+        "zh": { "$ref": "#/$defs/text" },
+        "en": { "$ref": "#/$defs/text" },
+        "color": { "$ref": "#/$defs/hex" }
+      }
+    },
+
+    "airportEnd": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "city", "time", "place"],
+      "properties": {
+        "code": { "type": "string", "pattern": "^[A-Z]{3}$" },
+        "city": { "$ref": "#/$defs/text" },
+        "term": { "type": "string", "pattern": "^T[0-9]$" },
+        "time": { "$ref": "#/$defs/hhmm" },
+        "plus": { "enum": ["+1"] },
+        "place": { "$ref": "#/$defs/text" }
+      }
+    },
+    "flight": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dir", "label", "zh", "code", "airline", "date", "dow", "from", "to", "dur", "details"],
+      "properties": {
+        "dir": { "enum": ["out", "ret"] },
+        "label": { "$ref": "#/$defs/text" },
+        "zh": { "$ref": "#/$defs/text" },
+        "code": { "type": "string", "pattern": "^[A-Z0-9]{2}[0-9]{3,4}$" },
+        "airline": { "$ref": "#/$defs/text" },
+        "date": { "type": "string", "pattern": "^[0-9]{4}\\.[0-9]{2}\\.[0-9]{2}$" },
+        "dow": { "$ref": "#/$defs/dow" },
+        "from": { "$ref": "#/$defs/airportEnd" },
+        "to": { "$ref": "#/$defs/airportEnd" },
+        "dur": { "$ref": "#/$defs/text" },
+        "details": { "type": "array", "items": { "$ref": "#/$defs/kv" } }
+      }
+    },
+
+    "cityInfo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["en", "zh"],
+      "properties": {
+        "en": { "$ref": "#/$defs/text" },
+        "zh": { "$ref": "#/$defs/text" },
+        "hud": { "$ref": "#/$defs/text" }
+      }
+    },
+
+    "mapConfig": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["center", "zoom", "sectors", "rail"],
+      "properties": {
+        "center": { "$ref": "#/$defs/lngLat" },
+        "zoom": { "type": "number", "minimum": 0, "maximum": 22 },
+        "sectors": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name"],
+            "properties": {
+              "name": { "$ref": "#/$defs/text" },
+              "belowZoom": { "type": "number" },
+              "minLat": { "type": "number" },
+              "maxLat": { "type": "number" },
+              "minLng": { "type": "number" },
+              "maxLng": { "type": "number" }
+            }
+          }
+        },
+        "rail": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["station", "transfer"],
+          "description": "Rail time estimate for the route planner: minutes per station travelled and per change of line.",
+          "properties": {
+            "station": { "type": "number", "minimum": 0.5, "maximum": 10 },
+            "transfer": { "type": "number", "minimum": 0, "maximum": 30 }
+          }
+        }
+      }
+    },
+
+    "stayInfo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["city", "dates", "nights", "checkin", "checkout", "room", "breakfast", "facilities", "notes"],
+      "properties": {
+        "city": { "$ref": "#/$defs/city" },
+        "dates": { "$ref": "#/$defs/text" },
+        "nights": { "type": "integer", "minimum": 1 },
+        "checkin": { "$ref": "#/$defs/text" },
+        "checkout": { "$ref": "#/$defs/text" },
+        "room": { "$ref": "#/$defs/text" },
+        "breakfast": { "$ref": "#/$defs/text" },
+        "facilities": { "$ref": "#/$defs/textList" },
+        "notes": { "$ref": "#/$defs/textList" }
+      }
+    },
+
+    "place": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "zh", "cat", "area", "q"],
+      "properties": {
+        "name": { "$ref": "#/$defs/text" },
+        "zh": { "type": "string" },
+        "cat": { "$ref": "#/$defs/catId" },
+        "area": { "type": "string" },
+        "q": { "$ref": "#/$defs/text" },
+        "ll": { "oneOf": [{ "$ref": "#/$defs/lngLat" }, { "type": "null" }] },
+        "offmap": { "const": true },
+        "approx": { "const": true },
+        "within": { "$ref": "#/$defs/id" },
+        "img": { "description": "Photos: a file name in site/img/ without .webp, or a photo uploaded from the editor (/api/files/photos/<record id>/<file name>).", "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^(?:[a-z0-9]+(?:-[a-z0-9]+)*|/api/files/photos/[a-z0-9]{15}/[A-Za-z0-9_-]+\\.(?:webp|jpg|png))$" } },
+        "cost": { "$ref": "#/$defs/text" },
+        "tips": { "$ref": "#/$defs/textList" },
+        "addr": { "$ref": "#/$defs/text" },
+        "access": { "$ref": "#/$defs/textList" },
+        "rec": { "$ref": "#/$defs/text" },
+        "phone": { "$ref": "#/$defs/phone" },
+        "refDays": { "type": "array", "uniqueItems": true, "items": { "type": "integer", "minimum": 1 } }
+      },
+      "dependentSchemas": {
+        "within": { "properties": { "ll": false } }
+      }
+    },
+
+    "stopItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["k", "h"],
+      "properties": {
+        "k": { "const": "stop" },
+        "t": { "$ref": "#/$defs/hhmm" },
+        "dd": { "enum": [-1, 1] },
+        "tz": { "$ref": "#/$defs/offset" },
+        "h": { "$ref": "#/$defs/text" },
+        "d": { "type": "string" },
+        "p": { "$ref": "#/$defs/id" },
+        "cat": { "$ref": "#/$defs/catId" },
+        "stay": { "$ref": "#/$defs/text", "description": "How long to stay. The handbook gives no durations: this is the gap to the next timed item. Leave it out where the handbook states a different length." },
+        "cost": { "$ref": "#/$defs/text" }
+      }
+    },
+    "moveItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["k", "h", "m"],
+      "properties": {
+        "k": { "const": "move" },
+        "t": { "$ref": "#/$defs/hhmm" },
+        "dd": { "enum": [-1, 1] },
+        "tz": { "$ref": "#/$defs/offset" },
+        "h": { "$ref": "#/$defs/text" },
+        "d": { "type": "string" },
+        "m": { "$ref": "#/$defs/mode" },
+        "fromSt": { "$ref": "#/$defs/stationId", "description": "BTS, MRT, ARL: where you get on (required for those, not allowed for the others)." },
+        "toSt": { "$ref": "#/$defs/stationId", "description": "BTS, MRT, ARL: where you get off." },
+        "dur": { "$ref": "#/$defs/text" },
+        "cost": { "$ref": "#/$defs/text" },
+        "from": { "$ref": "#/$defs/id", "description": "Where the move starts. Left out: the place before it on the timeline." },
+        "to": { "$ref": "#/$defs/id", "description": "Where the move ends. Left out: the place after it." }
+      }
+    },
+    "noteItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["k", "h"],
+      "properties": {
+        "k": { "const": "note" },
+        "t": { "$ref": "#/$defs/hhmm" },
+        "dd": { "enum": [-1, 1] },
+        "tz": { "$ref": "#/$defs/offset" },
+        "h": { "$ref": "#/$defs/text" },
+        "d": { "type": "string" },
+        "p": { "$ref": "#/$defs/id" }
+      }
+    },
+    "alertItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["k", "h", "list"],
+      "properties": {
+        "k": { "const": "alert" },
+        "h": { "$ref": "#/$defs/text" },
+        "list": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/text" } }
+      }
+    },
+
+    "day": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["n", "date", "dow", "tab", "title", "route", "city", "out", "outL", "back", "backL", "wx", "budget", "items"],
+      "properties": {
+        "n": { "type": "integer", "minimum": 1 },
+        "date": { "type": "string", "format": "date" },
+        "dow": { "$ref": "#/$defs/dow" },
+        "tz": { "$ref": "#/$defs/offset" },
+        "tab": { "$ref": "#/$defs/text" },
+        "title": { "$ref": "#/$defs/text" },
+        "tag": { "$ref": "#/$defs/text" },
+        "note": { "$ref": "#/$defs/text" },
+        "route": { "$ref": "#/$defs/text" },
+        "city": { "$ref": "#/$defs/city" },
+        "base": { "$ref": "#/$defs/id", "description": "Where this night is spent (a stays id). Not shown; validate-data checks it." },
+        "out": { "$ref": "#/$defs/hhmmDay" },
+        "outL": { "$ref": "#/$defs/text" },
+        "back": { "$ref": "#/$defs/hhmmDay" },
+        "backL": { "$ref": "#/$defs/text" },
+        "wx": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": ["hi", "lo", "sunset"],
+          "properties": {
+            "hi": { "type": "integer" },
+            "lo": { "type": "integer" },
+            "sunset": { "$ref": "#/$defs/hhmm" }
+          }
+        },
+        "budget": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": ["total", "rows"],
+          "properties": {
+            "total": { "type": "integer", "minimum": 0 },
+            "rows": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "array",
+                "prefixItems": [{ "$ref": "#/$defs/text" }, { "$ref": "#/$defs/text" }, { "type": "integer", "minimum": 0 }],
+                "items": false,
+                "minItems": 3
+              }
+            },
+            "note": { "$ref": "#/$defs/text" }
+          }
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["k"],
+            "properties": { "k": { "enum": ["stop", "move", "note", "alert"] } },
+            "discriminator": { "propertyName": "k" },
+            "oneOf": [
+              { "$ref": "#/$defs/stopItem" },
+              { "$ref": "#/$defs/moveItem" },
+              { "$ref": "#/$defs/noteItem" },
+              { "$ref": "#/$defs/alertItem" }
+            ]
+          }
+        }
+      }
+    },
+
+    "weatherCity": {
+      "description": "Handbook weather page. The page shows label, summary and wear; range, avg, sunrise and sunset are kept as handbook reference.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "range", "avg", "sunrise", "sunset", "summary", "wear"],
+      "properties": {
+        "label": { "$ref": "#/$defs/text" },
+        "range": { "$ref": "#/$defs/text" },
+        "avg": { "$ref": "#/$defs/text" },
+        "sunrise": { "$ref": "#/$defs/hhmm" },
+        "sunset": { "$ref": "#/$defs/hhmm" },
+        "summary": { "$ref": "#/$defs/text" },
+        "wear": { "$ref": "#/$defs/textList" }
+      }
+    },
+
+    "intel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["airport", "systems", "tips"],
+      "properties": {
+        "airport": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["title", "time", "options"],
+          "properties": {
+            "title": { "$ref": "#/$defs/text" },
+            "time": { "$ref": "#/$defs/text" },
+            "options": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["m", "where", "cost", "note"],
+                "properties": {
+                  "m": { "$ref": "#/$defs/text" },
+                  "where": { "$ref": "#/$defs/text" },
+                  "cost": { "$ref": "#/$defs/text" },
+                  "note": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "systems": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "name", "color", "rows", "pay"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^[A-Z]+$", "description": "BTS / MRT / ARL, an identifier only (not shown)." },
+              "name": { "$ref": "#/$defs/text" },
+              "color": { "$ref": "#/$defs/hex" },
+              "rows": { "type": "array", "items": { "$ref": "#/$defs/kv" } },
+              "pay": { "$ref": "#/$defs/text" }
+            }
+          }
+        },
+        "tips": { "$ref": "#/$defs/textList" }
+      }
+    },
+
+    "todoItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "t"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+        "t": { "$ref": "#/$defs/text" },
+        "ref": { "$ref": "#/$defs/text" },
+        "n": { "$ref": "#/$defs/text" },
+        "links": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "array",
+            "prefixItems": [{ "$ref": "#/$defs/text" }, { "$ref": "#/$defs/httpsUrl" }],
+            "items": false,
+            "minItems": 2
+          }
+        }
+      }
+    },
+    "todoSection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "en", "src", "open", "groups"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "title": { "$ref": "#/$defs/text" },
+        "en": { "$ref": "#/$defs/text" },
+        "src": { "$ref": "#/$defs/text" },
+        "open": { "type": "boolean" },
+        "groups": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["h", "items"],
+            "properties": {
+              "h": { "oneOf": [{ "$ref": "#/$defs/text" }, { "type": "null" }] },
+              "tag": { "$ref": "#/$defs/text" },
+              "items": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/todoItem" } }
+            }
+          }
+        }
+      }
+    },
+
+    "emergency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["n", "l"],
+      "properties": {
+        "n": { "$ref": "#/$defs/phone" },
+        "l": { "$ref": "#/$defs/text" },
+        "s": { "$ref": "#/$defs/text" }
+      }
+    }
+  }
+}

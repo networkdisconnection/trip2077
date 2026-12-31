@@ -1,0 +1,51 @@
+# CI: every push and pull request runs tools/ci/run.sh (README 檢查 / Checks).
+# No third-party actions and no secrets: the only credential is the job's own read-only token, used
+# once to fetch this repository. Nothing is deployed from here.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    name: ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: checks, part: checks, os: ubuntu-26.04 }
+          - { name: stack, part: stack, os: ubuntu-26.04 }
+          - { name: stack (arm64), part: stack, os: ubuntu-24.04-arm }   # what a Raspberry Pi runs
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      # plain git instead of actions/checkout: this repository uses SHA-256 object names. The token
+      # goes in a header, never into .git/config
+      - name: Fetch the commit
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          git init -q --object-format=sha256 .
+          AUTH="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          git -c http.extraheader="$AUTH" fetch -q --no-tags --depth=1 \
+            "https://github.com/${GITHUB_REPOSITORY}.git" "$GITHUB_SHA"
+          git checkout -q --detach FETCH_HEAD
+          echo "checked out $(git rev-parse HEAD)"
+
+      - name: Versions
+        run: |
+          uname -m; docker --version; docker compose version
+
+      - name: ${{ matrix.part }}
+        run: tools/ci/run.sh ${{ matrix.part }}

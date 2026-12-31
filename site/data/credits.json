@@ -1,0 +1,92 @@
+[
+ {
+  "img": "palace-cc",
+  "place": "palace",
+  "work": "วัดพระศรีรัตนศาสดาราม วัดพระแก้ว กรุงเทพมหานคร - Wat Phra Kaew, Temple of Emerald Buddha, Bangkok, Thailand",
+  "author": "Basile Morin",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%A8%E0%B8%A3%E0%B8%B5%E0%B8%A3%E0%B8%B1%E0%B8%95%E0%B8%99%E0%B8%A8%E0%B8%B2%E0%B8%AA%E0%B8%94%E0%B8%B2%E0%B8%A3%E0%B8%B2%E0%B8%A1_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B9%81%E0%B8%81%E0%B9%89%E0%B8%A7_%E0%B8%81%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%9E%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%99%E0%B8%84%E0%B8%A3_-_Wat_Phra_Kaew,_Temple_of_Emerald_Buddha,_Bangkok,_Thailand.jpg",
+  "changes": "crop"
+ },
+ {
+  "img": "pho-cc",
+  "place": "pho",
+  "work": "Wat Pho, Bangkok, Tailandia, 2013-08-22, DD 07",
+  "author": "Diego Delso",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Wat_Pho,_Bangkok,_Tailandia,_2013-08-22,_DD_07.jpg",
+  "changes": "crop"
+ },
+ {
+  "img": "mahanakhon-cc",
+  "place": "mahanakhon",
+  "work": "Maha Nakhon tower Bangkok",
+  "author": "Ninaras",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Maha_Nakhon_tower_Bangkok.jpg",
+  "changes": "crop"
+ },
+ {
+  "img": "truth-cc",
+  "place": "truth",
+  "work": "Sanctuary of Truth 2016-02-19-02",
+  "author": "Rolf Heinrich, Köln",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Sanctuary_of_Truth_2016-02-19-02.jpg",
+  "changes": "crop"
+ },
+ {
+  "img": "bkk-cc",
+  "place": "bkk",
+  "work": "Suvarnabhumi International Airport, Bangkok, Thailand",
+  "author": "Vyacheslav Argenberg",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Suvarnabhumi_International_Airport,_Bangkok,_Thailand.jpg",
+  "changes": "crop"
+ },
+ {
+  "img": "bg-bangkok-cc",
+  "city": "BKK",
+  "work": "Bangkok, Thailand, Benjakitti Park, 2024",
+  "author": "OPK-Photography",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Bangkok,_Thailand,_Benjakitti_Park,_2024.jpg",
+  "changes": "duotone"
+ },
+ {
+  "img": "bg-pattaya-cc",
+  "city": "PTY",
+  "work": "Pattaya Bay, Vista, Thailand",
+  "author": "Vyacheslav Argenberg",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Pattaya_Bay,_Vista,_Thailand.jpg",
+  "changes": "duotone"
+ },
+ {
+  "img": "tpe-cc",
+  "place": "tpe",
+  "work": "2015-11-15 Sunrise at Taiwan Taoyuan International Airport Terminal 1",
+  "author": "Cheng-en Cheng",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:2015-11-15_Sunrise_at_Taiwan_Taoyuan_International_Airport_Terminal_1.jpg",
+  "changes": "crop"
+ },
+ {
+  "img": "arun-cc",
+  "place": "arun",
+  "work": "Wat Arun in 2023",
+  "author": "Radek Kucharski",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Wat_Arun_in_2023.jpg",
+  "changes": "crop"
+ }
+]

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="trip.example.org 的漏洞揭露政策：接受的回報、允許和禁止的測試、回報方式、處理時程。">
+<title>TRIP2077 // 漏洞揭露政策</title>
+<!-- The vulnerability disclosure policy (README 安全設定): security.txt's Policy: points here and
+     nginx serves this file at /security-policy. Not part of the app: no script, and the service
+     worker never keeps this page or its stylesheet (tools/build-sw.mjs). -->
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="vendor/fonts/fonts.css">
+<link rel="stylesheet" href="css/policy.css">
+</head>
+<body>
+<main>
+  <p class="hud">TRIP2077 // SECURITY POLICY</p>
+  <h1 id="zh">漏洞揭露政策</h1>
+  <p class="meta">適用於 trip.example.org・最後更新 2026-11-18・<a href="#en" lang="en">English</a></p>
+  <p>這是個人的旅遊行程網站。發現安全問題歡迎回報，請只在這份政策允許的範圍內測試。</p>
+
+  <h2>接受的回報</h2>
+  <p>範圍只有 trip.example.org 的網頁和 API（<code>/api/</code>），例如：</p>
+  <ul>
+    <li>沒有登入就看得到只給登入者的資料，例如住宿和航班的細節</li>
+    <li>繞過登入或權限，例如沒有編輯權限也能修改行程</li>
+    <li>XSS、注入、繞過內容安全政策（CSP）</li>
+    <li>公開的照片或檔案帶有不該公開的資訊，例如拍攝位置</li>
+  </ul>
+  <p>不在範圍內：</p>
+  <ul>
+    <li>Cloudflare、OpenFreeMap、OpenStreetMap、Google 地圖等第三方服務本身的問題，請直接回報給它們</li>
+    <li>example.org 底下的其他網站</li>
+    <li>沒有實際影響的掃描結果，例如缺少某個標頭、看得到軟體版本、SPF／DMARC 設定</li>
+    <li>只影響自己的 XSS（self-XSS），以及需要實體接觸或社交工程的攻擊</li>
+  </ul>
+
+  <h2>允許的測試</h2>
+  <ul>
+    <li>只測 trip.example.org，用自己的瀏覽器或工具手動測試</li>
+    <li>放慢速度：每秒不超過 1 個請求</li>
+    <li>只做證明問題需要的最少動作，確認問題存在就停止</li>
+    <li>看到不該看到的資料就停止：不要保存、下載或分享，回報時說明看到了什麼</li>
+  </ul>
+
+  <h2>禁止的測試</h2>
+  <ul>
+    <li>阻斷服務（DoS／DDoS）、壓力測試、大量的自動掃描</li>
+    <li>猜密碼、撞庫等暴力登入</li>
+    <li>修改或刪除行程資料，或使用別人的帳號</li>
+    <li>社交工程、釣魚、實體接觸</li>
+    <li>攻擊網站以外的系統，例如網站所在的網路、同網域的其他服務</li>
+    <li>問題修好之前公開細節</li>
+  </ul>
+
+  <h2>善意測試</h2>
+  <p>依照這份政策做的善意測試，視為經過授權，不會追究。超出範圍的行為不在此限，例如阻斷服務（DoS）、存取或修改別人的資料、社交工程。</p>
+
+  <h2>回報方式</h2>
+  <p>寄信到 <a href="mailto:security@example.org">security@example.org</a>（範本：換成自己的信箱，有 PGP 公鑰就一起附上）。</p>
+  <p>請附上問題說明、受影響的網址、重現步驟、可能的影響；可以的話附截圖或概念驗證（PoC）。中文或英文都可以。這是個人網站，沒有漏洞獎金。</p>
+
+  <h2>回覆與處理時程</h2>
+  <ul>
+    <li>7 天內回信確認收到</li>
+    <li>14 天內告知初步評估</li>
+    <li>修正目標：嚴重的問題 30 天內，其他 90 天內</li>
+    <li>修好後會通知你。要公開細節請等修好；回報滿 90 天還沒修好，請先來信約定公開時間</li>
+  </ul>
+  <p class="meta">給程式讀的聯絡資訊：<a href=".well-known/security.txt">security.txt</a>・<a href="./">回到 TRIP2077</a></p>
+
+  <section id="en" lang="en">
+    <h2>Vulnerability disclosure policy</h2>
+    <p class="meta">For trip.example.org · Last updated 2026-11-18 · <a href="#zh" lang="zh-Hant-TW">中文</a></p>
+    <p>This is a personal travel itinerary site. Security reports are welcome; please test only within this policy.</p>
+
+    <h3>Accepted reports</h3>
+    <p>Only the pages and API (<code>/api/</code>) of trip.example.org, for example:</p>
+    <ul>
+      <li>Seeing data meant for logged-in users without logging in, such as accommodation or flight details</li>
+      <li>Getting past log-in or permissions, such as changing the itinerary without edit rights</li>
+      <li>XSS, injection, or getting around the Content Security Policy</li>
+      <li>Public photos or files that reveal what they should not, such as where a photo was taken</li>
+    </ul>
+    <p>Out of scope:</p>
+    <ul>
+      <li>Issues in third-party services themselves (Cloudflare, OpenFreeMap, OpenStreetMap, Google Maps): please report those to them</li>
+      <li>Other sites under example.org</li>
+      <li>Scanner findings with no real impact, such as a missing header, a visible software version, or SPF / DMARC settings</li>
+      <li>Self-XSS, and attacks that need physical access or social engineering</li>
+    </ul>
+
+    <h3>Allowed testing</h3>
+    <ul>
+      <li>Test only trip.example.org, by hand, with your own browser or tools</li>
+      <li>Go slowly: no more than 1 request per second</li>
+      <li>Do only what it takes to show the issue, and stop once it is confirmed</li>
+      <li>If you reach data you should not see, stop: do not keep, download or share it, and say what you saw in your report</li>
+    </ul>
+
+    <h3>Not allowed</h3>
+    <ul>
+      <li>Denial of service (DoS / DDoS), load testing, or high-volume automated scanning</li>
+      <li>Password guessing, credential stuffing or other brute-force log-ins</li>
+      <li>Changing or deleting itinerary data, or using someone else's account</li>
+      <li>Social engineering, phishing, or physical access</li>
+      <li>Attacking anything beyond this site, such as the network it runs on or other services on the domain</li>
+      <li>Publishing details before the issue is fixed</li>
+    </ul>
+
+    <h3>Good-faith testing</h3>
+    <p>Good-faith testing that follows this policy is treated as authorized and will not be pursued. This does not cover anything beyond the policy, such as denial of service (DoS), accessing or changing other people's data, or social engineering.</p>
+
+    <h3>How to report</h3>
+    <p>Email <a href="mailto:security@example.org">security@example.org</a> (a template: put your own address here, with your PGP key if you have one).</p>
+    <p>Include a description, the affected URL, steps to reproduce and the possible impact, with a screenshot or proof of concept if you can. English or Chinese is fine. This is a personal site: there is no bug bounty.</p>
+
+    <h3>Response times</h3>
+    <ul>
+      <li>Acknowledgement within 7 days</li>
+      <li>First assessment within 14 days</li>
+      <li>Fix target: 30 days for serious issues, 90 days for the rest</li>
+      <li>You will hear when it is fixed. Please wait for the fix before publishing details; if it is still open 90 days after your report, write first to agree on a date</li>
+    </ul>
+    <p class="meta">Machine-readable contact: <a href=".well-known/security.txt">security.txt</a> · <a href="./">Back to TRIP2077</a></p>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,70 @@
+# On top of compose.yaml for tools/ci/run.sh stack: the same images, limits and mounts under names of
+# their own, without a published port, with a stub (tools/ci/stub.mjs) instead of the services
+# outside. Runs next to a real site on the same machine without touching it. run.sh sets CI_…
+name: trip2077-ci
+
+services:
+  web:
+    container_name: !reset null
+    restart: "no"
+    ports: !reset []
+    networks: !override
+      default:
+        ipv4_address: 10.207.78.10     # asked here = from outside
+      home:
+        ipv4_address: 192.168.247.10    # asked here = from the home network
+      backend: {}
+    volumes:
+      - type: bind
+        source: ${CI_TMP:?}/nginx       # nginx/ with this network's gateway as the tunnel's address
+        target: /etc/nginx/conf.d
+        read_only: true
+
+  pocketbase:
+    container_name: !reset null
+    image: trip2077-ci-pocketbase:test
+    restart: "no"
+    user: "${CI_USER:?}"
+    env_file: !reset []
+    environment:
+      POS_TOKEN: ${CI_POS_TOKEN:?}
+      GPS_URL: http://stub:8098/pos
+      ROUTES_URL: http://stub:8098
+      SEARCH_URL: http://stub:8098/search
+      # Cloudflare's test secret; nothing outside can be reached, so a log-in from outside must fail
+      TURNSTILE_SECRET: 1x0000000000000000000000000000000AA
+    volumes:
+      - type: bind
+        source: ${CI_TMP}/pb_data
+        target: /pb/pb_data
+
+  stub:
+    image: node:26.15.1-alpine
+    command: ["node", "/stub.mjs"]
+    user: "1000:1000"
+    environment:
+      POS_TOKEN: ${CI_POS_TOKEN}
+    networks: [gps-link]
+    volumes:
+      - type: bind
+        source: ./tools/ci/stub.mjs
+        target: /stub.mjs
+        read_only: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+networks:
+  default: !override
+    ipam:
+      config:
+        - subnet: 10.207.78.0/24
+  home:
+    internal: true
+    ipam:
+      config:
+        - subnet: 192.168.247.0/24
+  gps-link: !override
+    internal: true
+  egress: !override
+    internal: true

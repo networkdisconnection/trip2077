@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- TRIP2077 app icon (purpose "any" and apple-touch-icon): the favicon's mark on the dark background -->
+  <rect width="64" height="64" fill="#0b0b10"/>
+  <path d="M8 8h40l8 8v40H16l-8-8z" fill="#FCEE0A"/>
+  <path d="M20 20h24v6h-9v18h-6V26h-9z" fill="#0b0b10"/>
+  <path d="M44 44h6v6h-6z" fill="#FF003C"/>
+</svg>

@@ -1,0 +1,16 @@
+{
+  "comment": "Self-hosted third-party files. check-refs.mjs verifies every file against its SHA-256. MapLibre: npm maplibre-gl@6.19.0 (tarball integrity checked against the registry); dist/*.mjs renamed to .js. Fonts: tools/build-fonts.mjs (the woff2 files and unicode-range rules Google Fonts serves; OFL.txt from github.com/google/fonts).",
+  "files": {
+    "vendor/maplibre-gl-6.19.0/maplibre-gl.js": { "from": "maplibre-gl@6.19.0 dist/maplibre-gl.mjs", "sha256": "01590c9875ea5bb0e8cdc534479f607f7d1695ca5debbccaf730edf5fa5f39e5" },
+    "vendor/maplibre-gl-6.19.0/maplibre-gl-worker.js": { "from": "maplibre-gl@6.19.0 dist/maplibre-gl-worker.mjs", "sha256": "c8564c4a4147326a587c9cc4c2a871c4b02a6c37c3f1ea51da55be3220d4b112" },
+    "vendor/maplibre-gl-6.19.0/maplibre-gl.css": { "from": "maplibre-gl@6.19.0 dist/maplibre-gl.css", "sha256": "a90798a1953017790e590f7e1bd35ff103a8a4263972cb47290b78adf86f8c20" },
+    "vendor/maplibre-gl-6.19.0/LICENSE.txt": { "from": "maplibre-gl@6.19.0 LICENSE.txt", "sha256": "ee5fc05a0677eaf69601d2c7db0d9ecd6cc27c3abc1d0733bc9ed34707cf8ef2" },
+    "vendor/trip-validate/validate.js": { "from": "tools/build-validator.mjs (schema/trip.schema.json, ajv 8.20.0, esbuild 0.28.2)", "sha256": "13ea5a3e2ea2bd05e3b8f5a3ca2ec4e2cde7232d5ecde7048a619fe96f168ec5" },
+    "vendor/fonts/fonts.css": { "from": "tools/build-fonts.mjs (Google Fonts css2: Rajdhani v17, Share Tech Mono v16)", "sha256": "1179bda7485c9fe5b6df8a6eca1814965fea716e0da0be5f5b46368f9068052c" },
+    "vendor/fonts/rajdhani-v17/600-latin.woff2": { "from": "https://fonts.gstatic.com/s/rajdhani/v17/LDI2apCSOBg7S-QT7pbYF_Oreec.woff2", "sha256": "433a7007e4747a02a790167a6efa2625855f013970ba49b9b739a5d3db8b2601" },
+    "vendor/fonts/rajdhani-v17/700-latin.woff2": { "from": "https://fonts.gstatic.com/s/rajdhani/v17/LDI2apCSOBg7S-QT7pa8FvOreec.woff2", "sha256": "5b7e4a6f97163c2636724d4de90304fc895653dcfe64c67a7a22f26331ca5c5f" },
+    "vendor/fonts/rajdhani-v17/OFL.txt": { "from": "https://raw.githubusercontent.com/google/fonts/main/ofl/rajdhani/OFL.txt", "sha256": "f62ef357d3a1c3d27edd35a6e1ba350e8a8d13499797964eeadefbf0b3b15d1f" },
+    "vendor/fonts/share-tech-mono-v16/400-latin.woff2": { "from": "https://fonts.gstatic.com/s/sharetechmono/v16/J7aHnp1uDWRBEqV98dVQztYldFcLowEF.woff2", "sha256": "41e6b9f297f7d9a2df2aaa274092f76d2f72711a15ca455f7f4f4f92caf16b72" },
+    "vendor/fonts/share-tech-mono-v16/OFL.txt": { "from": "https://raw.githubusercontent.com/google/fonts/main/ofl/sharetechmono/OFL.txt", "sha256": "9d96f445b6e9c701428811d0177f894874f8d6f07ecc30d568c506542368f3ff" }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "commonjs",
+    "allowJs": true,
+    "checkJs": true,
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "lib": ["ES2023"],
+    "types": []
+  },
+  "include": ["types/pocketbase-0.43.3.d.ts", "types/pocketbase-globals.d.ts", "pb_hooks/*.js", "pb_hooks/lib/trip.js", "pb_hooks/lib/gps.js", "pb_hooks/lib/public.js", "pb_hooks/lib/photo.js", "pb_hooks/lib/private.js", "pb_hooks/lib/routes.js", "pb_hooks/lib/search.js", "pb_hooks/lib/rail.js", "pb_migrations/*.js"]
+}

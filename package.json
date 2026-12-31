@@ -1,0 +1,39 @@
+{
+  "name": "trip2077",
+  "private": true,
+  "type": "module",
+  "description": "Dev-only tools for trip2077: checks, the generated validator and rail graph, the self-hosted fonts, and the trip export. Nothing here is served; nginx serves site/ and forwards /api/ and /_/ to PocketBase.",
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc -p jsconfig.json && tsc -p jsconfig.pb.json && tsc -p jsconfig.sw.json && node tools/check-no-any.mjs",
+    "html": "html-validate site/index.html site/verify.html site/security-policy.html site/errors/*.html",
+    "data": "node tools/validate-data.mjs",
+    "refs": "node tools/check-refs.mjs",
+    "public": "node tools/check-public.mjs",
+    "i18n": "node tools/i18n.mjs",
+    "audit:public": "node tools/audit-public.mjs",
+    "security-txt": "node tools/check-security-txt.mjs",
+    "sw": "node tools/build-sw.mjs --check && node tools/check-sw.mjs",
+    "build:sw": "node tools/build-sw.mjs",
+    "errors": "node tools/build-errors.mjs --check",
+    "build:errors": "node tools/build-errors.mjs",
+    "rail": "node tools/build-rail.mjs --check",
+    "build:rail": "node tools/build-rail.mjs",
+    "validator": "node tools/build-validator.mjs --check",
+    "build:validator": "node tools/build-validator.mjs",
+    "build:fonts": "node tools/build-fonts.mjs",
+    "export": "node tools/export-trip.mjs",
+    "check": "npm run lint && npm run typecheck && npm run html && npm run rail && npm run validator && npm run data && npm run public && npm run i18n && npm run security-txt && npm run errors && npm run sw && npm run refs"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "esbuild": "0.28.2",
+    "eslint": "10.15.0",
+    "globals": "17.14.0",
+    "html-validate": "11.21.1",
+    "maplibre-gl": "6.19.0",
+    "typescript": "7.0.2"
+  }
+}

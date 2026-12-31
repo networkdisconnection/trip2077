@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" data-sw="808aba808917">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TRIP2077 // 曼谷夜城行動</title>
+<meta name="description" content="示範行程：曼谷＋芭達雅 5 天 4 夜，有行程、地圖、地點資料庫和出發前待辦。">
+<meta name="theme-color" content="#0b0b10">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<!-- Link previews: the image shows only the BANGKOK title (no hotel, no flight) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TRIP2077">
+<meta property="og:title" content="TRIP2077 // 曼谷夜城行動">
+<meta property="og:description" content="示範行程：曼谷＋芭達雅 5 天 4 夜，夜城風格的旅行網站。">
+<meta property="og:url" content="https://trip.example.org/">
+<meta property="og:image" content="https://trip.example.org/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="紅色故障風的 BANGKOK 大標">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="th_TH">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<!-- 加到主畫面 (README 離線). use-credentials: the manifest is fetched with the Cloudflare cookie,
+     otherwise the public address answers it with the challenge page -->
+<link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="TRIP2077">
+<link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
+<!-- the two font files the first screen uses (BANGKOK, tiles; HUD labels): fetched with the CSS so
+     they are ready for the first paint (font-display: optional never swaps a late font in) -->
+<link rel="preload" href="vendor/fonts/rajdhani-v17/700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="vendor/fonts/share-tech-mono-v16/400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- the largest thing on the first screen (LCP): the home background in css/style.css (.hero-bg),
+     which the browser would otherwise find only after the CSS is in -->
+<link rel="preload" href="img/bg-bangkok-cc.webp" as="image" type="image/webp" fetchpriority="high">
+<!-- picks the language (README 語言) and sets <html lang> before the body is parsed: not a module, not deferred -->
+<script src="js/lang.js"></script>
+<link rel="stylesheet" href="vendor/fonts/fonts.css">
+<link rel="stylesheet" href="vendor/maplibre-gl-6.19.0/maplibre-gl.css">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#log"><span data-l="zh">跳到任務日誌</span><span data-l="th" lang="th">ข้ามไปบันทึกภารกิจ</span></a>
+
+<header class="topbar">
+  <a class="logo" href="#home" aria-label="TRIP2077 首頁" data-th-label="TRIP2077 หน้าแรก">
+    <span class="logo-mark" aria-hidden="true">T//</span><span class="logo-txt">TRIP<b>2077</b></span>
+  </a>
+  <nav class="topnav" aria-label="主選單" data-th-label="เมนูหลัก">
+    <a href="#home" data-nav="home"><span class="hud">00</span><span data-l="zh">首頁</span><span data-l="th" lang="th">หน้าแรก</span></a>
+    <a href="#log" data-nav="log"><span class="hud">01</span><span data-l="zh">任務日誌</span><span data-l="th" lang="th">บันทึกภารกิจ</span></a>
+    <a href="#map" data-nav="map"><span class="hud">02</span><span data-l="zh">地圖</span><span data-l="th" lang="th">แผนที่</span></a>
+    <a href="#db" data-nav="db"><span class="hud">03</span><span data-l="zh">資料庫</span><span data-l="th" lang="th">ฐานข้อมูล</span></a>
+    <a href="#todo" data-nav="todo"><span class="hud">04</span><span data-l="zh">出發前待辦</span><span data-l="th" lang="th">ก่อนเดินทาง</span></a>
+  </nav>
+  <p class="topstat hud" id="topStat">LINK ESTABLISHED</p>
+  <button class="lang-btn" id="langBtn" type="button"><span data-l="zh" lang="th">ไทย</span><span data-l="th" lang="zh-Hant-TW">中文</span></button>
+  <button class="sos-btn" id="sosBtn" type="button" aria-expanded="false" aria-controls="sosPanel" aria-label="緊急電話" data-th-label="เบอร์โทรฉุกเฉิน">SOS</button>
+</header>
+<p class="net-alert" id="netAlert" role="status" hidden><span class="hud">OFFLINE //</span><span class="cjk"><span data-l="zh">目前離線，畫面是已經載入的內容</span><span data-l="th" lang="th">ออฟไลน์อยู่ หน้านี้คือข้อมูลที่โหลดไว้แล้ว</span></span></p>
+<!-- Cloudflare wants its check passed (an answer with cf-mitigated: challenge, site/js/net.js) -->
+<p class="net-alert cf-alert" id="cfAlert" role="status" hidden><span class="hud">VERIFY //</span><span class="cjk"><span data-l="zh">需要通過 Cloudflare 驗證</span><span data-l="th" lang="th">ต้องผ่านการยืนยันของ Cloudflare</span></span><a href="verify.html"><span data-l="zh">前往驗證</span><span data-l="th" lang="th">ไปยืนยัน</span></a></p>
+<section class="sos-panel" id="sosPanel" aria-label="緊急電話" data-th-label="เบอร์โทรฉุกเฉิน" hidden>
+  <p class="hud">SOS // <span class="cjk"><span data-l="zh">緊急電話，點號碼直接撥打</span><span data-l="th" lang="th">เบอร์โทรฉุกเฉิน แตะเบอร์เพื่อโทรได้เลย</span></span></p>
+  <div class="sos"></div>
+</section>
+
+<div class="data-alert" id="dataAlert" hidden></div>
+
+<main id="main">
+  <!-- 00 HOME -->
+  <section id="home" class="hero" data-section="home">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="hud hero-kicker"><span class="dot" aria-hidden="true"></span><span id="heroKicker"><span data-l="zh">SOLO TRIP // <span class="cjk">示範行程</span></span><span data-l="th" lang="th">SOLO TRIP // <span class="cjk">ทริปตัวอย่าง</span></span></span><span class="hero-kicker-r">NIGHT CITY PROTOCOL</span></p>
+      <h1 class="glitch" data-text="BANGKOK"><span>BANGKOK</span></h1>
+      <p class="hero-sub" id="heroSub"><span><span data-l="zh">曼谷・芭達雅 五天四夜的示範行程</span><span data-l="th" lang="th">ทริปตัวอย่าง กรุงเทพฯ · พัทยา 5 วัน 4 คืน</span></span><span class="hud">TPE ⇄ BKK</span></p>
+      <div class="tiles" id="tiles">
+        <!-- Until the trip data arrives (site/js/hero.js, tickets.js, stays.js, log.js, mapview.js
+             replace these): the same boxes as the real ones, digits drawn as blocks of about a digit's
+             width, so the text wraps the same way and nothing moves when the data is drawn. -->
+        <div class="tile frame skel" aria-hidden="true"><span class="hud">DATE</span><b><span class="blk"></span><span class="blk"></span>.<span class="blk"></span><span class="blk"></span><i class="to">—</i><span class="blk"></span><span class="blk"></span>.<span class="blk"></span><span class="blk"></span></b><small><span data-l="zh">示範行程</span><span data-l="th" lang="th">ทริปตัวอย่าง</span></small></div>
+        <div class="tile frame skel" aria-hidden="true"><span class="hud">DURATION</span><b><span class="blk"></span><span class="blk"></span><i>D</i><span class="blk"></span><span class="blk"></span><i>N</i></b><small><span data-l="zh"><span class="blk"></span><span class="blk"></span> 天 <span class="blk"></span><span class="blk"></span> 夜・<span class="nw">曼谷 <span class="blk"></span> 晚</span><span class="nw">＋芭達雅 <span class="blk"></span> 晚</span></span><span data-l="th" lang="th"><span class="blk"></span><span class="blk"></span> วัน <span class="blk"></span><span class="blk"></span> คืน · <span class="nw">กรุงเทพฯ <span class="blk"></span> คืน</span><span class="nw"> + พัทยา <span class="blk"></span> คืน</span></span></small></div>
+        <div class="tile frame skel" aria-hidden="true"><span class="hud">WAYPOINTS</span><b><span class="blk"></span><span class="blk"></span></b><small><span data-l="zh">個地點・<span class="blk"></span><span class="blk"></span> 個地圖標點</span><span data-l="th" lang="th">สถานที่ · <span class="blk"></span><span class="blk"></span> หมุดบนแผนที่</span></small></div>
+        <div class="tile frame skel" aria-hidden="true"><span class="hud">BUDGET // TWD</span><b><span class="blk"></span><span class="blk"></span>,<span class="blk"></span><span class="blk"></span><span class="blk"></span></b><small><span data-l="zh">預算 <span class="blk"></span><span class="blk"></span><span class="blk"></span>,<span class="blk"></span><span class="blk"></span><span class="blk"></span>・剩 <span class="blk"></span><span class="blk"></span>,<span class="blk"></span><span class="blk"></span><span class="blk"></span></span><span data-l="th" lang="th">งบ <span class="blk"></span><span class="blk"></span><span class="blk"></span>,<span class="blk"></span><span class="blk"></span><span class="blk"></span> · เหลือ <span class="blk"></span><span class="blk"></span>,<span class="blk"></span><span class="blk"></span><span class="blk"></span></span></small></div>
+        <div class="tile tile-count frame skel"><span class="hud" aria-hidden="true">LINK // SYNCING</span><div class="count" aria-hidden="true"><div><b><span class="blk"></span><span class="blk"></span></b><span><span data-l="zh">天</span><span data-l="th" lang="th">วัน</span></span></div><span class="sep">:</span><div><b><span class="redact"><span class="blk"></span><span class="blk"></span></span></b><span><span data-l="zh">時</span><span data-l="th" lang="th">ชม.</span></span></div><span class="sep">:</span><div><b><span class="redact"><span class="blk"></span><span class="blk"></span></span></b><span><span data-l="zh">分</span><span data-l="th" lang="th">นาที</span></span></div></div><small><span class="skel-note hud"><span class="cjk"><span data-l="zh">行程資料載入中…</span><span data-l="th" lang="th">กำลังโหลดข้อมูลทริป…</span></span></span></small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="ticketsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="ticketsTitle" class="sec-title"><span class="hud">00.1</span>BOARDING <em><span data-l="zh">機票</span><span data-l="th" lang="th">ตั๋วเครื่องบิน</span></em></h2>
+        <p class="hud sec-aside">TAP TO DECRYPT</p>
+      </div>
+      <div class="tickets" id="tickets">
+        <article class="ticket frame out skel" aria-hidden="true"><div class="t-face"><span class="t-head"><span class="t-label">OUTBOUND<span class="cjk"><span data-l="zh">・去程</span><span data-l="th" lang="th"> · ขาไป</span></span></span><span class="t-tag lock"><svg class="i" viewBox="0 0 24 24"></svg><span class="tag-t">ENCRYPTED</span></span></span><span class="t-route">TPE<span>→</span>BKK</span><span class="t-sub"><span class="blk"></span><span class="blk"></span><span class="blk"></span><span class="blk"></span>.<span class="blk"></span><span class="blk"></span>.<span class="blk"></span><span class="blk"></span> <span class="blk"></span><span class="blk"></span><span class="blk"></span> · TPE → BKK</span><span class="t-grid"><span><span class="dt">FLIGHT</span><span class="dd"><span class="blk"></span><span class="blk"></span><span class="blk"></span><span class="blk"></span><span class="blk"></span><span class="blk"></span></span></span><span><span class="dt">DEP TPE</span><span class="dd"><span class="blk"></span><span class="blk"></span>:<span class="blk"></span><span class="blk"></span></span></span><span><span class="dt">ARR BKK</span><span class="dd"><span class="blk"></span><span class="blk"></span>:<span class="blk"></span><span class="blk"></span></span></span></span></div><span class="t-bar"></span></article>
+        <article class="ticket frame ret skel" aria-hidden="true"><div class="t-face"><span class="t-head"><span class="t-label">RETURN<span class="cjk"><span data-l="zh">・回程</span><span data-l="th" lang="th"> · ขากลับ</span></span></span><span class="t-tag lock"><svg class="i" viewBox="0 0 24 24"></svg><span class="tag-t">ENCRYPTED</span></span></span><span class="t-route">BKK<span>→</span>TPE</span><span class="t-sub"><span class="blk"></span><span class="blk"></span><span class="blk"></span><span class="blk"></span>.<span class="blk"></span><span class="blk"></span>.<span class="blk"></span><span class="blk"></span> <span class="blk"></span><span class="blk"></span><span class="blk"></span> · BKK → TPE</span><span class="t-grid"><span><span class="dt">FLIGHT</span><span class="dd"><span class="blk"></span><span class="blk"></span><span class="blk"></span><span class="blk"></span><span class="blk"></span><span class="blk"></span></span></span><span><span class="dt">DEP BKK</span><span class="dd"><span class="blk"></span><span class="blk"></span>:<span class="blk"></span><span class="blk"></span></span></span><span><span class="dt">ARR TPE</span><span class="dd"><span class="blk"></span><span class="blk"></span>:<span class="blk"></span><span class="blk"></span></span></span></span></div><span class="t-bar"></span></article>
+      </div>
+      <div class="sec-head sub">
+        <h2 class="sec-title small"><span class="hud">00.2</span>SAFEHOUSES <em><span data-l="zh">住宿</span><span data-l="th" lang="th">ที่พัก</span></em></h2>
+      </div>
+      <div class="stays" id="stays">
+        <article class="stay frame skel" aria-hidden="true"><div class="stay-img"><span class="hud">BANGKOK // SAFEHOUSE</span><span class="nights"><span class="blk"></span><small> NIGHTS</small></span></div><div class="stay-body"><h3><span data-l="zh">曼谷・<span class="blk"></span> 晚</span><span data-l="th" lang="th">กรุงเทพฯ · <span class="blk"></span> คืน</span></h3><p class="stay-classified"><span class="skel-note hud"><span class="cjk"><span data-l="zh">行程資料載入中…</span><span data-l="th" lang="th">กำลังโหลดข้อมูลทริป…</span></span></span></p></div></article>
+        <article class="stay frame skel" aria-hidden="true"><div class="stay-img"><span class="hud">PATTAYA // SAFEHOUSE</span><span class="nights"><span class="blk"></span><small> NIGHTS</small></span></div><div class="stay-body"><h3><span data-l="zh">芭達雅・<span class="blk"></span> 晚</span><span data-l="th" lang="th">พัทยา · <span class="blk"></span> คืน</span></h3><p class="stay-classified"><span class="skel-note hud"><span class="cjk"><span data-l="zh">行程資料載入中…</span><span data-l="th" lang="th">กำลังโหลดข้อมูลทริป…</span></span></span></p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 LOG + 02 MAP -->
+  <section class="sec ops-sec" aria-label="任務日誌與地圖" data-th-label="บันทึกภารกิจและแผนที่">
+    <div class="wrap ops">
+      <div class="ops-log" id="log" data-section="log">
+        <div class="sec-head">
+          <h2 class="sec-title"><span class="hud">01</span>MISSION LOG <em><span data-l="zh">任務日誌</span><span data-l="th" lang="th">บันทึกภารกิจ</span></em></h2>
+          <p class="hud sec-aside" id="logAside">5&nbsp;DAYS // 4&nbsp;NIGHTS</p>
+        </div>
+        <div class="daytabs-wrap">
+          <div class="daytabs" id="dayTabs" role="tablist" aria-label="選擇日期" data-th-label="เลือกวัน"><span class="dtab skel" aria-hidden="true"><b><span class="blk"></span><span class="blk"></span></b><em>SYNCING</em></span></div>
+        </div>
+        <div id="dayPanel" role="tabpanel"><div class="day-skel skel"><p role="status"><span class="skel-note hud"><span class="cjk"><span data-l="zh">行程資料載入中…</span><span data-l="th" lang="th">กำลังโหลดข้อมูลทริป…</span></span></span></p></div></div>
+      </div>
+
+      <div class="ops-map" id="map" data-section="map">
+        <div class="sec-head">
+          <h2 class="sec-title"><span class="hud">02</span>NAV MAP <em><span data-l="zh">地圖</span><span data-l="th" lang="th">แผนที่</span></em></h2>
+          <button class="btn ghost back-log" id="backToLog" type="button" hidden>↑ <span class="cjk"><span data-l="zh">回到行程</span><span data-l="th" lang="th">กลับไปที่ทริป</span></span></button>
+        </div>
+        <div class="map-filters" id="mapFilters" role="group" aria-label="地圖篩選" data-th-label="ตัวกรองแผนที่"><span class="mf skel" aria-hidden="true">ALL</span></div>
+        <div class="map-frame">
+          <div id="mapgl" class="mapgl"></div>
+          <div class="map-boot" id="mapBoot"><span class="hud">NAV SYSTEM</span><b><span data-l="zh">地圖載入中…</span><span data-l="th" lang="th">กำลังโหลดแผนที่…</span></b></div>
+          <span class="brk tl" aria-hidden="true"></span><span class="brk tr" aria-hidden="true"></span>
+          <span class="brk bl" aria-hidden="true"></span><span class="brk br" aria-hidden="true"></span>
+          <div class="hud-tl" id="hudSector" aria-hidden="true"></div>
+          <div class="hud-bl" id="hudCoords" aria-hidden="true"></div>
+          <div class="legend" id="legend" hidden></div>
+          <p class="map-warn" id="mapWarn" role="status" hidden></p>
+        </div>
+        <p class="map-note" id="mapNote"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec below" aria-labelledby="intelTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="intelTitle" class="sec-title"><span class="hud">02.1</span>TRANSIT INTEL <em><span data-l="zh">交通</span><span data-l="th" lang="th">การเดินทาง</span></em></h2>
+        <p class="hud sec-aside">BTS ≠ MRT</p>
+      </div>
+      <div class="intel" id="intel"></div>
+    </div>
+  </section>
+
+  <!-- 03 DATABASE: 42 cards with two links each; keyboard users can jump past them -->
+  <a class="skip" href="#todo"><span data-l="zh">跳到出發前待辦</span><span data-l="th" lang="th">ข้ามไปสิ่งที่ต้องทำก่อนเดินทาง</span></a>
+  <section class="sec below" id="db" data-section="db" aria-labelledby="dbTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="dbTitle" class="sec-title"><span class="hud">03</span>DATABASE <em><span data-l="zh">地點資料庫</span><span data-l="th" lang="th">ฐานข้อมูลสถานที่</span></em></h2>
+        <p class="hud sec-aside" id="dbCount"></p>
+      </div>
+      <div class="db-tools">
+        <div class="chips" id="dbFilters" role="group" aria-label="依分類篩選" data-th-label="กรองตามหมวด"></div>
+        <label class="search">
+          <span class="hud">SEARCH</span>
+          <input type="search" id="dbSearch" placeholder="名稱、區域、推薦餐點" data-th-placeholder="ชื่อ ย่าน เมนูแนะนำ" autocomplete="off">
+        </label>
+      </div>
+      <div class="db-grid" id="dbGrid"></div>
+      <p class="empty" id="dbEmpty" hidden><span data-l="zh">沒有符合的地點。</span><span data-l="th" lang="th">ไม่พบสถานที่ที่ตรงกัน</span></p>
+    </div>
+  </section>
+
+  <!-- 04 TODO -->
+  <section class="sec below" id="todo" data-section="todo" aria-labelledby="todoTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="todoTitle" class="sec-title"><span class="hud">04</span>PRE-DEPARTURE <em><span data-l="zh">出發前待辦</span><span data-l="th" lang="th">สิ่งที่ต้องทำก่อนเดินทาง</span></em></h2>
+        <p class="hud sec-aside" id="todoCount"></p>
+      </div>
+      <div class="todo-meter"><span id="todoBar"></span></div>
+      <div class="todo" id="todoList"></div>
+      <div class="todo-foot">
+        <p class="hud" id="todoStoreNote"><span class="cjk"><span data-l="zh">勾選狀態只存在這台裝置的瀏覽器</span><span data-l="th" lang="th">เครื่องหมายถูกบันทึกเฉพาะในเบราว์เซอร์ของอุปกรณ์นี้</span></span></p>
+        <button class="btn ghost" id="todoReset" type="button"><span class="cjk"><span data-l="zh">清除全部勾選</span><span data-l="th" lang="th">ล้างเครื่องหมายทั้งหมด</span></span></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title small"><span class="hud">SOS</span>EMERGENCY <em><span data-l="zh">緊急電話</span><span data-l="th" lang="th">เบอร์โทรฉุกเฉิน</span></em></h2>
+    </div>
+    <div class="sos" id="sos">
+      <!-- Written into the page so they show even when the trip data cannot load; tools/validate-data.mjs keeps them equal to the data -->
+      <a class="frame" href="tel:191"><b>191</b><span><span data-l="zh">報警</span><span data-l="th" lang="th">แจ้งเหตุตำรวจ</span></span></a>
+      <a class="frame" href="tel:1669"><b>1669</b><span><span data-l="zh">救護車</span><span data-l="th" lang="th">รถพยาบาล</span></span><small><span data-l="zh">消防&nbsp;199</span><span data-l="th" lang="th">ดับเพลิง&nbsp;199</span></small></a>
+      <a class="frame" href="tel:1155"><b>1155</b><span><span data-l="zh">觀光警察</span><span data-l="th" lang="th">ตำรวจท่องเที่ยว</span></span></a>
+      <a class="frame wide" href="tel:+66816664006"><b>+66&nbsp;81-666-4006</b><span><span data-l="zh">駐泰國台北經濟文化辦事處</span><span data-l="th" lang="th">สำนักงานเศรษฐกิจและวัฒนธรรมไทเปประจำประเทศไทย</span></span><small><span data-l="zh">急難救助專線</span><span data-l="th" lang="th">สายด่วนช่วยเหลือฉุกเฉิน</span></small></a>
+    </div>
+    <div class="foot-meta">
+      <p id="sources"></p>
+      <!-- free-licensed photos, credited as their licences ask (site/js/credits.js, data/credits.json) -->
+      <details class="credits" id="credits">
+        <summary class="hud">IMAGE CREDITS // <span class="cjk"><span data-l="zh">圖片來源</span><span data-l="th" lang="th">ที่มาของรูปภาพ</span></span></summary>
+        <ul id="creditList"></ul>
+      </details>
+      <p class="hud">MAP © OpenFreeMap · OpenMapTiles · OpenStreetMap contributors // <span id="footNode">LOCAL NODE</span></p>
+      <div class="foot-acct" id="account"><button class="acct-btn" type="button">LOGIN</button></div>
+    </div>
+  </div>
+</footer>
+
+<!-- a new version of the site is ready (site/js/pwa.js) -->
+<div class="sw-bar" id="swBar" hidden>
+  <p id="swMsg" role="status"></p>
+  <button class="btn" id="swReload" type="button"><span data-l="zh">重新整理</span><span data-l="th" lang="th">รีเฟรช</span></button>
+</div>
+<nav class="tabbar" aria-label="快速切換" data-th-label="สลับหน้าด่วน">
+  <a href="#home" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg><span><span data-l="zh">首頁</span><span data-l="th" lang="th">หน้าแรก</span></span></a>
+  <a href="#log" data-nav="log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span><span data-l="zh">日誌</span><span data-l="th" lang="th">บันทึก</span></span></a>
+  <a href="#map" data-nav="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span><span data-l="zh">地圖</span><span data-l="th" lang="th">แผนที่</span></span></a>
+  <a href="#db" data-nav="db"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"/><path d="M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6"/></svg><span><span data-l="zh">資料庫</span><span data-l="th" lang="th">สถานที่</span></span></a>
+  <a href="#todo" data-nav="todo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span><span data-l="zh">待辦</span><span data-l="th" lang="th">เช็กลิสต์</span></span></a>
+</nav>
+
+<noscript><p class="noscript"><span data-l="zh">這個網站需要開啟 JavaScript 才能顯示行程。</span><span data-l="th" lang="th">เว็บไซต์นี้ต้องเปิด JavaScript จึงจะแสดงทริปได้</span></p></noscript>
+</body>
+</html>

@@ -1,0 +1,19 @@
+@charset "utf-8";
+/* TRIP2077 GPS on the map (js/gps.js): loaded only for logged-in editors. Palette and scales
+   from style.css. The pulse stops with prefers-reduced-motion (style.css turns animations off).
+   One marker: the phone's own position (.phone, a second ring) while it is fresh, else OwnTracks'. */
+.gps-me { position: relative; width: 24px; height: 24px; pointer-events: none; }
+.gps-dot { position: absolute; inset: 6px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 2px var(--bg), 0 0 14px rgb(var(--cyan-rgb) / .9); }
+.gps-pulse { position: absolute; inset: 0; border: 2px solid var(--cyan); border-radius: 50%; animation: gps-pulse 1.8s ease-out infinite; }
+@keyframes gps-pulse { from { transform: scale(.55); opacity: .95; } to { transform: scale(2.4); opacity: 0; } }
+.gps-me.phone .gps-dot { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px rgb(var(--cyan-rgb) / .6), 0 0 14px rgb(var(--cyan-rgb) / .9); }
+.gps-me.stale .gps-dot { background: var(--mute); box-shadow: 0 0 0 2px var(--bg); }
+.gps-me.stale .gps-pulse { display: none; }
+.gps-age { position: absolute; top: 100%; left: 50%; margin-top: 5px; padding: 1px 6px; transform: translateX(-50%); white-space: nowrap; background: rgb(var(--bg-rgb) / .88); border: 1px solid var(--line2); color: var(--dim); font: var(--fs-12)/1.4 var(--f-zh); }
+.gps-age:empty { display: none; }
+/* status above the coordinates HUD (bottom left) */
+.gps-status { position: absolute; z-index: 3; left: 12px; bottom: 50px; margin: 0; padding: 2px 8px; background: rgb(var(--bg-rgb) / .85); border: 1px solid var(--line2); color: var(--cyan); pointer-events: none; }
+.gps-status.off { color: var(--mute); }
+.gps-locate svg { width: 17px; height: 17px; margin: auto; }
+.gps-locate:disabled { opacity: .4; cursor: not-allowed; }
+@media (max-width: 599px) { .gps-status { bottom: 72px; } }

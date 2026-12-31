@@ -1,0 +1,50 @@
+@charset "utf-8";
+/* TRIP2077 route planner and place search on the map (js/plan.js): loaded only for logged-in
+   editors. Palette and scales from style.css. The panel is opaque: nothing on the map shows
+   through it (2026-12-19); it never shares the map's left side with the legend (plan.js). */
+.plan-open svg { width: 18px; height: 18px; margin: auto; }
+.plan-open[aria-expanded="true"] { color: var(--yellow); }
+.plan { position: absolute; z-index: 5; left: 10px; bottom: 10px; width: min(360px, calc(100% - 20px)); max-height: calc(100% - 20px); overflow: auto; overscroll-behavior: contain; padding: 10px 12px 12px; background: var(--bg); border: 1px solid var(--line2); border-left: 3px solid var(--yellow); font-size: var(--fs-13); }
+.plan h3 { display: flex; align-items: center; justify-content: space-between; margin: 0 0 6px; color: var(--yellow); font-weight: 400; }
+.plan-x { min-width: 36px; min-height: 36px; margin: -6px -6px -6px 0; border: 0; background: none; color: var(--dim); font-size: 22px; line-height: 1; cursor: pointer; }
+.plan-x:hover, .plan-x:focus-visible { color: var(--yellow); }
+/* the search: a box and its button, then the answers (the trip's places, then OpenStreetMap's) */
+.plan-search { display: flex; gap: var(--sp-6); margin: 0 0 4px; }
+.plan-q { flex: 1 1 auto; min-width: 0; min-height: 40px; padding: 6px 8px; border: 1px solid var(--line2); border-radius: 0; background: var(--bg); color: var(--text); font: inherit; }
+.plan-q::placeholder { color: var(--mute); opacity: 1; }
+.plan-q:focus-visible { outline: 2px solid var(--yellow); outline-offset: 1px; }
+.plan .plan-find { flex: none; min-width: 44px; padding: 0 10px; }
+.plan .plan-find svg { width: 17px; height: 17px; }
+.plan-hits { max-height: min(260px, 36vh); overflow: auto; overscroll-behavior: contain; margin: 0 0 4px; }
+.plan-hits:empty { display: none; }
+.plan-hits ul { list-style: none; margin: 0; padding: 0; }
+.plan-hits-h { margin: 6px 0 2px; color: var(--dim); font-size: var(--fs-11); line-height: 1.4; letter-spacing: .12em; }
+.plan-hits-m { margin: 6px 0 2px; color: var(--yellow); font-size: var(--fs-12-5); line-height: 1.5; }
+.plan-hit { display: flex; align-items: center; gap: var(--sp-6); padding: 4px 0; border-top: 1px solid var(--line); }
+.plan-hit-t { display: flex; flex: 1 1 auto; flex-direction: column; min-width: 0; }
+.plan-hit-n { color: var(--text); line-height: 1.35; overflow-wrap: anywhere; }
+.plan-hit-s { overflow: hidden; color: var(--dim); font-size: var(--fs-12); line-height: 1.4; text-overflow: ellipsis; white-space: nowrap; }
+.plan-use { flex: none; min-width: 44px; min-height: 36px; padding: 0 8px; border: 1px solid var(--line2); border-radius: 0; background: var(--bg); color: var(--text); font-size: var(--fs-12-5); line-height: 1.2; cursor: pointer; }
+.plan-use.y { border-color: var(--yellow-d); color: var(--yellow); }
+.plan-use:hover, .plan-use:focus-visible { border-color: var(--yellow); color: var(--yellow); }
+.plan-f { display: grid; grid-template-columns: minmax(3em, max-content) minmax(0, 1fr); align-items: center; gap: var(--sp-8); margin: 6px 0; color: var(--dim); }
+.plan select { width: 100%; min-height: 40px; padding: 6px 8px; border: 1px solid var(--line2); border-radius: 0; background: var(--bg); color: var(--text); font: inherit; }
+.plan select:focus-visible { outline: 2px solid var(--yellow); outline-offset: 1px; }
+.plan-acts { display: flex; gap: var(--sp-8); margin-top: 8px; }
+.plan-out { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-6) var(--sp-10); margin-top: 8px; }
+.plan-out:empty { display: none; }
+.plan-out p { flex: 1 1 14em; margin: 0; font: var(--fs-12-5)/1.5 var(--f-mono); color: var(--text); }
+.plan-out p.err { color: var(--yellow); font-family: var(--f-zh); }
+/* where a route from here starts (手機定位 / OwnTracks), under the route */
+.plan-out p.plan-sub { flex-basis: 100%; order: 1; color: var(--dim); font: var(--fs-12)/1.5 var(--f-zh); }
+.plan-out .btn { order: 0; }
+.plan-out .btn svg { width: 14px; height: 14px; }
+.plan-note { margin: 8px 0 0; color: var(--dim); font-size: var(--fs-12); line-height: 1.5; }
+/* a found place picked as the start (white) or the end (yellow), with its name */
+.plan-pin { position: relative; width: 18px; height: 18px; pointer-events: none; }
+.plan-pin-d { position: absolute; inset: 3px; transform: rotate(45deg); background: var(--yellow); box-shadow: 0 0 0 2px var(--bg), 0 0 12px rgb(var(--yellow-rgb) / .85); }
+.plan-pin.from .plan-pin-d { background: var(--text); box-shadow: 0 0 0 2px var(--bg), 0 0 10px rgb(var(--white-rgb) / .6); }
+.plan-pin-l { position: absolute; top: 100%; left: 50%; max-width: 200px; margin-top: 6px; overflow: hidden; padding: 1px 6px; transform: translateX(-50%); background: rgb(var(--bg-rgb) / .9); border: 1px solid var(--line2); color: var(--yellow); font: var(--fs-12)/1.4 var(--f-zh); text-overflow: ellipsis; white-space: nowrap; }
+.plan-pin.from .plan-pin-l { color: var(--text); }
+@media (pointer: coarse) { .plan select, .plan .btn, .plan-x, .plan-q, .plan-use { min-height: 44px; } .plan-x { min-width: 44px; } }
+@media (max-width: 599px) { .plan { left: 6px; bottom: 6px; width: calc(100% - 12px); max-height: min(calc(100% - 12px), 68%); padding: 8px 10px 10px; } .plan-f { margin: 4px 0; } .plan-note { display: none; } }

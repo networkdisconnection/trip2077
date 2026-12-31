@@ -1,0 +1,19 @@
+{
+  "extends": [
+    "html-validate:recommended"
+  ],
+  "rules": {
+    "tel-non-breaking": [
+      "error",
+      {
+        "characters": [
+          {
+            "pattern": " ",
+            "replacement": "&nbsp;",
+            "description": "non-breaking space"
+          }
+        ]
+      }
+    ]
+  }
+}

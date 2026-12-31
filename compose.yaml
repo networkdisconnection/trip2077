@@ -1,0 +1,123 @@
+name: trip2077
+
+services:
+  web:
+    # Unprivileged nginx: runs as uid 101 and listens on 8080. NGINX publishes it as
+    # nginx/nginx-unprivileged (the old nginxinc/nginx-unprivileged is archived: 1.30.6 was its
+    # last stable release). Pinned to the current stable release by tag and digest (the digest of
+    # the multi-platform index), so every pull gets the same bytes; update both on purpose
+    # (README 升級), never "latest". Serves the site and forwards /api/ and /_/ to PocketBase
+    # (nginx/trip2077.conf). Starts without PocketBase on purpose.
+    image: nginx/nginx-unprivileged:1.30.9-alpine@sha256:4d4a6da0f8f556d28219a23cf9560936a6c340575989adb5446e56847bf74829
+    container_name: trip2077
+    restart: unless-stopped
+    ports:
+      - "2077:8080"   # the LAN, and the public URL through the Cloudflare tunnel (README 安全設定); no router port-forward
+    networks:
+      - default
+      - backend
+    volumes:
+      - type: bind
+        source: ./site
+        target: /usr/share/nginx/html
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./nginx
+        target: /etc/nginx/conf.d
+        read_only: true
+        bind:
+          create_host_path: false
+    read_only: true
+    tmpfs:
+      - /tmp          # pid file and temp paths of nginx-unprivileged
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8080/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  pocketbase:
+    # PocketBase has no official image: pocketbase/Dockerfile (official linux_arm64 build,
+    # pinned version, checksum verified). No published port: only nginx can reach it.
+    build: ./pocketbase
+    image: trip2077-pocketbase:0.43.3-alpine3.25.1   # PocketBase version - base image (2026-12-19)
+    container_name: trip2077-pb
+    restart: unless-stopped
+    user: "1000:1000"   # pb_data has to belong to this user (README 啟動)
+    env_file:
+      - path: .env           # POS_TOKEN for the GPS receiver, TURNSTILE_SECRET (not in git)
+        required: false
+    environment:
+      GPS_URL: http://gps:8098/pos
+      # the hostname Cloudflare Turnstile must report for a log-in from outside (pb_hooks/lib/turnstile.js)
+      TURNSTILE_HOSTNAMES: trip.example.org
+    networks:
+      - backend
+      - gps-link             # to a GPS receiver, if you have one (README GPS)
+      - egress               # out to routing.openstreetmap.de (pb_hooks/lib/routes.js), Turnstile's siteverify and Nominatim (lib/search.js)
+    volumes:
+      - type: bind
+        source: ./pb_data          # database, uploaded photos, backups (not in git)
+        target: /pb/pb_data
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./pb_hooks
+        target: /pb/pb_hooks
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./pb_migrations
+        target: /pb/pb_migrations
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./seed             # for `pocketbase trip-import /pb/seed/trip.json`
+        target: /pb/seed
+        read_only: true
+        bind:
+          create_host_path: false
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8090/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 10.207.77.0/24   # its gateway is the tunnel's address in nginx/trip2077.conf
+  backend:
+    internal: true    # nginx <-> PocketBase only
+  gps-link:
+    name: gps-link    # a GPS receiver joins it as an external network (README GPS)
+    internal: true
+  egress: {}          # PocketBase's own way out (nothing else on it, no published port): FOSSGIS routes, Turnstile, Nominatim

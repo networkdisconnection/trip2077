@@ -1,0 +1,20 @@
+/* security-policy.html (README 安全設定): the vulnerability disclosure policy at /security-policy.
+   Not part of the app: the service worker never keeps it or this sheet (tools/build-sw.mjs).
+   Chinese in the system fonts, headings in Rajdhani, labels in Share Tech Mono
+   (vendor/fonts/fonts.css); every text sets its own line-height. */
+:root { color-scheme: dark; }
+body { margin: 0; background: #0b0b10; color: #e8e8e8; font: 16px/1.7 "PingFang TC", "Noto Sans CJK TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; overflow-wrap: break-word; }
+main { max-width: 720px; margin: 0 auto; padding: 32px 16px 56px; }
+h1, h2, h3 { color: #fcee0a; }
+h1 { margin: 0 0 8px; font: 700 34px/1.2 Rajdhani, "PingFang TC", "Noto Sans CJK TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+h2 { margin: 36px 0 10px; padding-left: 10px; border-left: 3px solid #ff003c; font: 700 22px/1.35 Rajdhani, "PingFang TC", "Noto Sans CJK TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+h3 { margin: 28px 0 8px; font: 700 19px/1.35 Rajdhani, "PingFang TC", "Noto Sans CJK TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+p { margin: 0 0 10px; }
+ul { margin: 0 0 12px; padding-left: 1.4em; }
+li { margin: 0 0 4px; }
+a { color: #00f0ff; }
+code { font: 15px/1.7 "Share Tech Mono", ui-monospace, Menlo, Consolas, monospace; }
+.hud { margin: 0 0 6px; color: #00f0ff; font: 13px/1.4 "Share Tech Mono", ui-monospace, Menlo, Consolas, monospace; letter-spacing: .12em; }
+.meta { color: #a0a0ad; font-size: 14px; line-height: 1.6; }
+#en { margin-top: 56px; border-top: 1px solid #2a2a36; }
+#en h2 { margin-top: 28px; }

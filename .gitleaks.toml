@@ -1,0 +1,13 @@
+# gitleaks (README「檢查」): its own rules, all of them, minus two kinds of false alarm. Keep these narrow.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "the names under which the browser keeps the visitor's settings (site/js/store.js, i18n.js, lang.js)"
+regexes = ['''^trip2077\.[a-z]+$''']
+
+[[allowlists]]
+description = "the SHA-256 of each file in the service worker's list, next to names such as /js/api.js"
+condition = "AND"
+paths = ['''(^|/)site/sw\.js$''']
+regexes = ['''^[0-9a-f]{64}$''']
