@@ -1,7 +1,13 @@
-node_modules
+# 秘密和填好的設定不進 git（SECURITY.md）：.env 裡有 POS_TOKEN、TURNSTILE_SECRET
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.crt
+*.p12
 # PocketBase's database, uploaded photos and backups
 pb_data/
-# POS_TOKEN, TURNSTILE_SECRET
-.env
 # images kept for rolling back (README 退回)
 rollback/
+node_modules
